@@ -1880,3 +1880,6 @@ body:not(:has(.phero:not(.phero--plain))) .hdr .brand img { filter: brightness(0
 .band .bmark::after, .band .bmark::before { display: none; }
 .band .bmark small { color: rgba(244,241,235,.72); }
 .ctr-bg { display: none; }
+
+/* Remove corner bracket notches site-wide */
+.frame::after, a.frame:hover::after, .frame.is-hot::after, button.frame:hover::after { display: none !important; }

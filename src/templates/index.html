@@ -203,30 +203,35 @@
 <section class="sec">
   <div class="wrap">
     {{ sec_head('Most suppliers fall short<em class="bang">!</em> We don&#39;t', 'Contractors need a distributor that answers fast, knows the products and keeps the job moving, not just the lowest line-item price.') }}
-    <div class="vs" data-stagger>
-      <div class="vs__card vs__card--them frame">
-        <span class="tag">The usual way</span>
-        <ul>
-          <li>{{ cross() }}Brands split across several suppliers</li>
-          <li>{{ cross() }}Generic contact forms and slow replies</li>
-          <li>{{ cross() }}Lead times discovered too late</li>
-          <li>{{ cross() }}Trim and accessories ordered separately</li>
-          <li>{{ cross() }}No help with submittals or alternates</li>
-          <li>{{ cross() }}Nobody to call when the spec changes</li>
-        </ul>
+    <div class="vs vs2" data-stagger>
+      <div class="vs__card vs__card--them">
+        <div class="vs__img" style="background-image:url('assets/img/bldg-industrial.webp')"><span class="vs__pill">The usual way</span></div>
+        <div class="vs__body">
+          <h3 class="vs__h">Several suppliers, slow answers</h3>
+          <ul>
+            <li><i class="vs__ico">{{ cross() }}</i>Brands split across several suppliers</li>
+            <li><i class="vs__ico">{{ cross() }}</i>Generic contact forms and slow replies</li>
+            <li><i class="vs__ico">{{ cross() }}</i>Lead times discovered too late</li>
+            <li><i class="vs__ico">{{ cross() }}</i>Trim and accessories ordered separately</li>
+            <li><i class="vs__ico">{{ cross() }}</i>No help with submittals or alternates</li>
+            <li><i class="vs__ico">{{ cross() }}</i>Nobody to call when the spec changes</li>
+          </ul>
+        </div>
       </div>
-      <div class="vs__card vs__card--us frame" data-vs-us>
-        <span class="vs__fx" aria-hidden="true"><span class="vs__glow"></span></span>
-        <span class="vs__beam" aria-hidden="true"></span>
-        <span class="tag">The Blackforest way</span>
-        <ul>
-          <li style="--k:0">{{ check() }}ATAS, Central States, CENTRIA and S-5! from one source</li>
-          <li style="--k:1">{{ check() }}Quote response within one business day</li>
-          <li style="--k:2">{{ check() }}Lead times confirmed with every quote</li>
-          <li style="--k:3">{{ check() }}Complete packages: panels, trim, fasteners, attachments</li>
-          <li style="--k:4">{{ check() }}Submittal support and approved alternates</li>
-          <li style="--k:5">{{ check() }}A named specialist from quote to closeout</li>
-        </ul>
+      <div class="vs__card vs__card--us" data-vs-us>
+        <div class="vs__img" style="background-image:url('assets/img/team-onsite.webp')"><span class="vs__pill vs__pill--gold">The Blackforest way</span></div>
+        <div class="vs__body">
+          <h3 class="vs__h">One partner, one complete quote</h3>
+          <ul>
+            <li style="--k:0"><i class="vs__ico">{{ check() }}</i>ATAS, Central States, CENTRIA and S-5! from one source</li>
+            <li style="--k:1"><i class="vs__ico">{{ check() }}</i>Quote response within one business day</li>
+            <li style="--k:2"><i class="vs__ico">{{ check() }}</i>Lead times confirmed with every quote</li>
+            <li style="--k:3"><i class="vs__ico">{{ check() }}</i>Complete packages: panels, trim, fasteners, attachments</li>
+            <li style="--k:4"><i class="vs__ico">{{ check() }}</i>Submittal support and approved alternates</li>
+            <li style="--k:5"><i class="vs__ico">{{ check() }}</i>A named specialist from quote to closeout</li>
+          </ul>
+          <a class="btn btn--light vs__cta" href="contact.html">Request a Quote {{ arrow() }}</a>
+        </div>
       </div>
     </div>
   </div>

@@ -1887,3 +1887,6 @@ body:not(:has(.phero:not(.phero--plain))) .hdr .brand img { filter: brightness(0
 .f input, .f select, .f textarea { background-color: #f3f3f2; border-color: #e5e5e3; }
 .f input:focus, .f select:focus, .f textarea:focus { background-color: #ffffff; border-color: var(--accent); }
 .file { border-color: #d9d9d6; background-color: #fafafa; }
+/* Testimonial cards: rounded corners to match the product cards */
+.tcard__in { border-radius: 22px; overflow: hidden; }
+.tcard__shade { border-radius: 22px; }

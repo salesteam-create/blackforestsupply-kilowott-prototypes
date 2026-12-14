@@ -386,8 +386,7 @@
     const imgs = $$('[data-qd-img]', qd);
     const card = $('.qd__card', qd);
     const n = imgs.length;
-    const desktop = window.matchMedia('(min-width: 992px) and (min-height: 620px)').matches;
-    if (hasGsap && motion && desktop && n > 1) {
+    const build = () => {
       qd.classList.add('is-live');
       const H = () => card.offsetHeight;
       gsap.set(imgs.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
@@ -404,6 +403,11 @@
           .fromTo(imgs[i], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, '<');
       }
       tl.to({}, { duration: 0.18 });
+      return () => { qd.classList.remove('is-live'); gsap.set([track, ...imgs], { clearProps: 'all' }); };
+    };
+    if (hasGsap && motion && n > 1) {
+      // Re-evaluates on resize/rotate: pinned layout on desktop, stacked layout otherwise
+      gsap.matchMedia().add('(min-width: 992px) and (min-height: 620px)', build);
     }
   }
 

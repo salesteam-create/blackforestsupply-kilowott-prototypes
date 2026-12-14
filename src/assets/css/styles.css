@@ -1413,3 +1413,5 @@ h1 .line, h2 .line { vertical-align: top; }
 /* footer: no divider lines around the bottom bar */
 .ft__grid { border-bottom: 0; }
 .ft__bar { border-bottom: 0; padding: 24px 0 0; }
+
+.ft__kw { font-weight: 600; letter-spacing: .06em; color: var(--text); }

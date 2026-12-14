@@ -452,8 +452,9 @@
     if (reduce) { root.classList.add('tst--static'); return; }
     let cw = 0, step = 0, total = 0, vw = 0, arc = 0, maxH = 0;
     let offset = 0, v = 0, running = false, hovering = false, raf = 0, last = 0;
-    let drag = null;
+    let drag = null, boost = 0, lastY = window.scrollY;
     const BASE = 34; // px per second
+    window.addEventListener('scroll', () => { const y = window.scrollY; const dy = y - lastY; lastY = y; if (running && !drag) boost = Math.max(-2600, Math.min(2600, boost + dy * 9)); }, { passive: true });
     const measure = () => {
       vw = root.clientWidth;
       cw = cards[0].offsetWidth;
@@ -483,7 +484,9 @@
       const dt = Math.min(64, now - (last || now)) / 1000; last = now;
       const target = hovering || drag ? 0 : BASE;
       v += (target - v) * Math.min(1, dt * 4);
-      if (!drag) offset += v * dt;
+      boost *= Math.exp(-dt * 2.6);
+      if (Math.abs(boost) < 0.5) boost = 0;
+      if (!drag) offset += (v + boost) * dt;
       render();
       raf = running ? requestAnimationFrame(tick) : 0;
     };

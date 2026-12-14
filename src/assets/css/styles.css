@@ -1879,3 +1879,4 @@ body:not(:has(.phero:not(.phero--plain))) .hdr .brand img { filter: brightness(0
   backdrop-filter: blur(10px) saturate(120%); -webkit-backdrop-filter: blur(10px) saturate(120%); }
 .band .bmark::after, .band .bmark::before { display: none; }
 .band .bmark small { color: rgba(244,241,235,.72); }
+.ctr-bg { display: none; }

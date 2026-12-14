@@ -653,13 +653,14 @@
       count.textContent = res.length + (res.length === 1 ? ' system' : ' systems');
       list.innerHTML = res.length ? res.map(x => {
         const fit = Math.max(35, Math.round(x.s / Math.max(max, 1) * 100));
-        return '<a class="fx__item" href="' + x.slug + '.html">' +
-          '<img src="assets/img/' + x.r.image + '" alt="">' +
-          '<span><b>' + x.r.name + '</b><small>' + x.r.brands + '</small><span class="fx__meter"><i data-fit="' + (fit / 100) + '"></i></span></span>' +
-          '<span class="fx__pct">' + fit + '%</span></a>';
+        return '<a class="fx__item fx__tile" href="' + x.slug + '.html">' +
+          '<span class="fx__meter"><i data-fit="' + (fit / 100) + '"></i></span>' +
+          '<span class="fx__tname">' + x.r.name + '</span>' +
+          '<span class="fx__tval"><b>' + fit + '</b><small>% fit</small></span>' +
+          '<span class="fx__tbr"><img src="assets/img/' + x.r.image + '" alt="">' + x.r.brands + '</span></a>';
       }).join('') : '<p class="fx__none">No direct match yet. Talk to a specialist and we will point you to the right system.</p>';
       requestAnimationFrame(() => requestAnimationFrame(() => $$('.fx__meter i', list).forEach(i => i.style.setProperty('--fit', i.dataset.fit))));
-      if (motion) gsap.fromTo($$('.fx__item', list), { x: 16, opacity: 0 }, { x: 0, opacity: 1, duration: .7, ease, stagger: .06 });
+      if (motion) gsap.fromTo($$('.fx__item', list), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease, stagger: .05 });
       const p = new URLSearchParams();
       if (res[0]) p.set('product', res[0].r.name);
       if (type) p.set('project_type', labels[type]);

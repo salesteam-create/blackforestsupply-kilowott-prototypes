@@ -457,7 +457,7 @@
     const measure = () => {
       vw = root.clientWidth;
       cw = cards[0].offsetWidth;
-      step = cw + (vw < 768 ? 14 : 16);
+      step = cw + (vw < 768 ? 18 : 28);
       total = step * cards.length;
       arc = Math.min(110, vw * 0.065);
       maxH = Math.max(...cards.map(c => c.offsetHeight));
@@ -472,10 +472,11 @@
         const t = Math.max(-1.6, Math.min(1.6, (x + cw / 2 - half) / half));
         const a = Math.abs(t);
         const y = arc * t * t;
-        const rot = -Math.sign(t) * Math.pow(Math.min(a, 1.4), 3) * 26;
+        const rot = -Math.sign(t) * Math.pow(Math.min(a, 1.4), 2) * 16;
         c.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateY(${rot.toFixed(2)}deg)`;
         c.style.setProperty('--sh', Math.max(0, Math.min(.92, (a - .55) * 1.5)).toFixed(3));
         c.style.setProperty('--sdir', t > 0 ? '90deg' : '270deg');
+        c.style.transformOrigin = t > 0 ? '0% 50%' : '100% 50%';
       });
     };
     const tick = now => {

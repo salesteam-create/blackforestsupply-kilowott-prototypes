@@ -459,8 +459,8 @@ html.no-loader .loader { display: none; }
 .f textarea { min-height: 112px; resize: vertical; }
 .f select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238f8c86'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 34px; }
 .f input::placeholder, .f textarea::placeholder { color: var(--dim); }
-.f input:hover, .f select:hover, .f textarea:hover { background: #1a1a18; }
-.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--line-2); border-bottom-color: var(--accent); background: #1a1a18; }
+/* field hover removed */
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--line-2); border-bottom-color: var(--accent); background-color: var(--bg-2); }
 .f .hint { font-size: 11.5px; color: var(--dim); }
 .file { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px dashed var(--line-2); font-size: 12.5px; color: var(--muted); cursor: pointer; transition: border-color .3s, color .3s; }
 .file:hover { border-color: var(--text-2); color: var(--text); }
@@ -1344,4 +1344,19 @@ h1 .line, h2 .line { vertical-align: top; }
   .tcard__in { min-height: 330px; padding: 22px; }
   .tst__track { perspective: 900px; }
   .tst { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* tst v2: square, wider, photo avatars */
+.tcard { --cw: clamp(300px, 18vw + 80px, 380px); }
+.tcard__in { aspect-ratio: 1 / 1; min-height: 0; padding: 28px; }
+.tcard__av { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(184,149,90,.45); filter: saturate(.85); transition: border-color .55s var(--ease); }
+.tcard:hover .tcard__av { border-color: rgba(12,12,12,.35); }
+.tcard__mark { margin-top: 22px; }
+.tcard blockquote { padding-top: 10px; }
+@media (max-width: 767px) {
+  .tcard { --cw: 82vw; }
+  .tcard__in { padding: 22px; }
+  .tcard blockquote { font-size: 17px; }
+  .tcard__need { font-size: 12.5px; margin-top: 12px; padding-top: 12px; }
+  .tcard__mark { margin-top: 14px; height: 24px; font-size: 40px; }
 }

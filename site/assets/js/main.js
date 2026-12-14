@@ -653,11 +653,9 @@
       count.textContent = res.length + (res.length === 1 ? ' system' : ' systems');
       list.innerHTML = res.length ? res.map(x => {
         const fit = Math.max(35, Math.round(x.s / Math.max(max, 1) * 100));
-        return '<a class="fx__item fx__tile" href="' + x.slug + '.html">' +
-          '<span class="fx__meter"><i data-fit="' + (fit / 100) + '"></i></span>' +
-          '<span class="fx__tname">' + x.r.name + '</span>' +
-          '<span class="fx__tval"><b>' + fit + '</b><small>% fit</small></span>' +
-          '<span class="fx__tbr"><img src="assets/img/' + x.r.image + '" alt="">' + x.r.brands + '</span></a>';
+        return '<a class="fx__item fx__tile fx__tile--img" href="' + x.slug + '.html">' +
+          '<span class="fx__timg"><img src="assets/img/' + x.r.image + '" alt="" loading="lazy"></span>' +
+          '<span class="fx__tname">' + x.r.name + '</span></a>';
       }).join('') : '<p class="fx__none">No direct match yet. Talk to a specialist and we will point you to the right system.</p>';
       requestAnimationFrame(() => requestAnimationFrame(() => $$('.fx__meter i', list).forEach(i => i.style.setProperty('--fit', i.dataset.fit))));
       if (motion) gsap.fromTo($$('.fx__item', list), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease, stagger: .05 });

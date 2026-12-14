@@ -1601,3 +1601,13 @@ h1 .line, h2 .line { vertical-align: top; }
 
 .fx__prog button { justify-content: flex-start; text-align: left; padding-bottom: 10px; }
 .fx__prog button i { height: 3px; }
+
+/* finder match tiles: image + product name only */
+.fx .fx__tile--img { min-height: 0; padding: 8px 8px 14px; gap: 12px; }
+.fx__timg { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #1c1c1c; }
+.fx__timg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.9); transform: scale(1.02); transition: filter .5s var(--ease), transform .8s var(--ease); }
+.fx .fx__tile--img:hover .fx__timg img { filter: none; transform: scale(1.08); }
+.fx__tile--img .fx__tname { padding: 0 6px; font-size: 14px; color: var(--text); }
+@media (max-width: 767px) { .fx__tile--img .fx__tname { font-size: 13px; padding: 0 4px; } }
+
+@media (min-width: 992px) { .fx__timg { aspect-ratio: 16 / 9; } }

@@ -544,7 +544,7 @@
   if (giant && motion) {
     const letters = $$('span', giant);
     gsap.set(letters, { yPercent: 100, opacity: 0 });
-    ScrollTrigger.create({ trigger: giant, start: 'top 95%', once: true, onEnter: () => gsap.to(letters, { yPercent: 0, opacity: 1, duration: 1.4, ease, stagger: 0.04 }) });
+    ScrollTrigger.create({ trigger: giant, start: 'top bottom', once: true, onEnter: () => gsap.to(letters, { yPercent: 0, opacity: 1, duration: 1.4, ease, stagger: 0.04 }) });
   }
 
   /* ---------------- FAQ smooth accordion ---------------- */

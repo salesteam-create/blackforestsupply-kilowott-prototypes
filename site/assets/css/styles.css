@@ -1492,3 +1492,8 @@ h1 .line, h2 .line { vertical-align: top; }
   .ctr__num { order: -1; margin-top: 0; font-size: 52px; }
   .ctr__lbl { min-height: 0; display: block; max-width: none; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 }
+
+/* footer wordmark: fill the width and stay visible on phones */
+@media (max-width: 767px) {
+  .ft .ftr__giant { font-size: 12.9vw; letter-spacing: -0.05em; line-height: .82; margin-top: 48px; -webkit-text-stroke: 1px rgba(242,240,236,.26); text-align: center; }
+}

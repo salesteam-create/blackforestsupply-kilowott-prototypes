@@ -1776,3 +1776,24 @@ body:not(:has(.phero:not(.phero--plain))) .hdr .brand img { filter: brightness(0
 .fx__o:hover span, .fx .fx__tile:hover { background: #ffffff; border-color: var(--line-2); }
 .fx__timg { background: #efefed; }
 .fx__actions, .fx__outhead { border-color: #e6e4df; }
+/* Product cards: card stays white on hover; a pill button slides in over the photo */
+.cat:hover, .cat:focus-visible { --text: #1f2619; --text-2: #4a5142; --muted: #676c5e; color: var(--text); border-color: var(--line-2); box-shadow: 0 26px 50px -30px rgba(31,38,25,.4); }
+.cat:hover .cat__img, .cat:focus-visible .cat__img { top: var(--pad); left: var(--pad); right: var(--pad); inset-inline: var(--pad); height: var(--imgh); border-radius: 14px; transform: none; }
+.cat:hover .cat__shade, .cat:focus-visible .cat__shade { opacity: 0; }
+.cat:hover .cat__top .tag { background: rgba(255,255,255,.88); color: var(--green-ink); }
+.cat .cat__go { display: inline-flex; align-items: center; gap: 10px; width: auto; height: 42px; padding: 0 18px !important; margin: 0 !important; border-radius: 999px;
+  background: var(--accent); color: var(--green-ink); font-size: 13.5px; font-weight: 500; box-shadow: 0 10px 24px -10px rgba(31,38,25,.5); }
+.cat .cat__go svg { width: 12px; height: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .cat .cat__go { position: absolute; z-index: 2; right: calc(var(--pad) + 14px); top: calc(var(--pad) + var(--imgh) - 56px);
+    max-height: none; overflow: visible; opacity: 0; transform: translateY(12px) scale(.96);
+    transition: opacity .35s var(--ease), transform .5s var(--ease), background-color .3s, color .3s; }
+  .cat:hover .cat__go, .cat:focus-visible .cat__go { opacity: 1; transform: none; color: var(--green-ink); }
+  .cat .cat__go:hover { background: var(--green); color: #f4f1eb; }
+  .cat:hover .cat__go svg { transform: none; }
+}
+@media (hover: none), (max-width: 760px) {
+  .cat .cat__go { position: static; align-self: flex-start; margin-top: 18px !important; opacity: 1; transform: none; max-height: none; }
+}
+@media (hover: none), (max-width: 760px) { .cat .cat__go { justify-self: start; width: auto; } }
+@media (max-width: 1100px) and (hover: hover) { .cat { --imgh: 60%; min-height: 430px; } }

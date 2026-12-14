@@ -386,7 +386,7 @@
     const imgs = $$('[data-qd-img]', qd);
     const card = $('.qd__card', qd);
     const n = imgs.length;
-    const desktop = window.matchMedia('(min-width: 992px)').matches;
+    const desktop = window.matchMedia('(min-width: 992px) and (min-height: 620px)').matches;
     if (hasGsap && motion && desktop && n > 1) {
       qd.classList.add('is-live');
       const H = () => card.offsetHeight;
@@ -504,6 +504,9 @@
     measure();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   });
+
+  /* back to top */
+  $$('[data-totop]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (lenis) lenis.scrollTo(0, { duration: 1.4 }); else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }));
 
   /* ---------------- Process rail ---------------- */
   if (motion) {

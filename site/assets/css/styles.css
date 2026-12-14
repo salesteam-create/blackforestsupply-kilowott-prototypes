@@ -1890,3 +1890,8 @@ body:not(:has(.phero:not(.phero--plain))) .hdr .brand img { filter: brightness(0
 /* Testimonial cards: rounded corners to match the product cards */
 .tcard__in { border-radius: 22px; overflow: hidden; }
 .tcard__shade { border-radius: 22px; }
+/* Comparison cards without photos */
+.vs2 .vs__pill { position: static; align-self: flex-start; margin: 22px 22px 0; background: #f3f3f2; border: 1px solid #e8e7e3; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.vs2 .vs__card--us .vs__pill { background: rgba(184,149,90,.12); border-color: rgba(184,149,90,.3); }
+.vs2 .vs__body { padding-top: 22px; }
+@media (max-width: 860px) { .vs2 .vs__pill { margin: 18px 14px 0; } }

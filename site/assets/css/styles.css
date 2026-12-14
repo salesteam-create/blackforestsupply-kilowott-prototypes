@@ -1598,3 +1598,6 @@ h1 .line, h2 .line { vertical-align: top; }
 
 .fx__prog button::before { display: none; }
 .fx__prog button { padding-bottom: 12px; }
+
+.fx__prog button { justify-content: flex-start; text-align: left; padding-bottom: 10px; }
+.fx__prog button i { height: 3px; }

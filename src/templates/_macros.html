@@ -96,8 +96,9 @@
 {%- endmacro -%}
 
 {%- macro cat_card(c, i) -%}
-<a class="cat frame" href="{{ c.slug }}.html">
+<a class="cat" href="{{ c.slug }}.html">
   <div class="cat__img" style="background-image:url('assets/img/{{ c.image }}')"></div>
+  <i class="cat__shade" aria-hidden="true"></i>
   <div class="cat__top"><span class="tag">{{ c.brands | map(attribute='name') | join(' · ') }}</span></div>
   <div class="cat__body">
     <h3>{{ c.name }}</h3>

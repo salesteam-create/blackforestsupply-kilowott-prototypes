@@ -1523,3 +1523,5 @@ h1 .line, h2 .line { vertical-align: top; }
 .fx { background: #0a0a0a; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .fx__out { background: #0a0a0a; }
 .fx__glow { display: none; }
+
+.fx__list:empty { flex: 1; min-height: 0; }

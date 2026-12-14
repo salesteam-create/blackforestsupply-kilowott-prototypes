@@ -53,8 +53,17 @@ env = Environment(loader=FileSystemLoader(SRC / "templates"), autoescape=False, 
 base_ctx = dict(categories=categories, loader=False, body_class="")
 
 
+def asset_version():
+    """Short hash of the CSS and JS so browsers fetch fresh files after every change."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in ("assets/css/styles.css", "assets/js/main.js"):
+        h.update((SRC / f).read_bytes())
+    return h.hexdigest()[:10]
+
+
 def render(template, out_name, **ctx):
-    html = env.get_template(template).render(**{**base_ctx, **ctx})
+    html = env.get_template(template).render(**{**base_ctx, 'asset_v': asset_version(), **ctx})
     (OUT / out_name).write_text(html)
     print(f"  {out_name}")
 

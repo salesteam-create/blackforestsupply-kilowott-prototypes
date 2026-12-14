@@ -607,7 +607,7 @@ body:not(.hdr-hidden) .subnav { top: 64px; }
 /* header: 61px bar, 15px medium links, 39px gaps, 60px CTA */
 .hdr__in { height: 61px; gap: 32px; }
 .brand span { font-size: 14px; letter-spacing: .2em; }
-.nav { gap: 39px; padding-left: 32px; border-left: 1px solid var(--line); height: 61px; }
+.nav { gap: 39px; padding-left: 32px; height: 61px; }
 .nav > a, .nav__drop > button { font-size: 15px; font-weight: 500; color: var(--text); height: 61px; }
 .nav > a:hover, .nav__drop > button:hover { color: var(--text-2); }
 .mega { top: 61px; }

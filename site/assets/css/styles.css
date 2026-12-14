@@ -1497,3 +1497,10 @@ h1 .line, h2 .line { vertical-align: top; }
 @media (max-width: 767px) {
   .ft .ftr__giant { font-size: 12.9vw; letter-spacing: -0.05em; line-height: .82; margin-top: 48px; -webkit-text-stroke: 1px rgba(242,240,236,.26); text-align: center; }
 }
+
+/* footer bottom row on phones/tablets: left aligned like the rest of the footer */
+@media (max-width: 860px) {
+  .ft__bar { justify-items: start; text-align: left; gap: 12px; padding-top: 8px; }
+  .ft__pw { order: 0; text-align: left; }
+  .ft__links { order: 1; justify-self: start; gap: 24px; margin-top: 4px; }
+}

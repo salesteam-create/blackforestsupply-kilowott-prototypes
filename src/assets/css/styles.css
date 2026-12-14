@@ -1315,3 +1315,33 @@ h1 .line, h2 .line { vertical-align: top; }
 @media (prefers-reduced-motion: reduce) {
   #markets .mrow.is-on .mrow__p { animation: none; transform: scaleX(1); }
 }
+
+/* ---------- Audiences: curved quote carousel ---------- */
+.tst-sec { overflow: hidden; }
+.tst { position: relative; margin-top: 16px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); touch-action: pan-y; cursor: grab; user-select: none; }
+.tst.is-drag { cursor: grabbing; }
+.tst__track { position: relative; height: 520px; perspective: 1600px; perspective-origin: 50% 40%; }
+.tcard { --cw: clamp(250px, 17vw + 40px, 320px); position: absolute; left: 0; top: 28px; width: var(--cw); margin: 0; will-change: transform; transform-style: preserve-3d; }
+.tcard__in { position: relative; display: flex; flex-direction: column; min-height: 360px; padding: 26px 26px 28px; background: var(--card); border: 1px solid var(--line); overflow: hidden; transition: background .55s var(--ease), border-color .55s var(--ease), transform .7s var(--ease), box-shadow .7s var(--ease); }
+.tcard__who { display: flex; align-items: center; gap: 12px; }
+.tcard__ico { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(184,149,90,.12); color: var(--accent); transition: background .55s var(--ease), color .55s var(--ease); }
+.tcard__who b { display: block; font-family: var(--display); font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.25; transition: color .55s var(--ease); }
+.tcard__who small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; transition: color .55s var(--ease); }
+.tcard__mark { display: block; margin-top: 26px; height: 30px; font-family: Georgia, serif; font-size: 48px; line-height: 1; color: var(--accent); transition: color .55s var(--ease); }
+.tcard blockquote { margin: auto 0 0; padding-top: 18px; font-family: var(--display); font-size: clamp(18px, .9rem + .35vw, 21px); line-height: 1.38; letter-spacing: -.01em; color: var(--text); transition: color .55s var(--ease); }
+.tcard__need { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: var(--muted); transition: color .55s var(--ease), border-color .55s var(--ease); }
+.tcard__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--sdir, 90deg), rgba(12,12,12,0) 0%, rgba(12,12,12,.55) 55%, rgba(12,12,12,.96) 100%); opacity: var(--sh, 0); }
+.tcard:hover .tcard__in { background: var(--accent); border-color: var(--accent); transform: translateY(-16px); box-shadow: 0 30px 60px -20px rgba(184,149,90,.45); }
+.tcard:hover .tcard__ico { background: rgba(12,12,12,.14); color: var(--on-accent); }
+.tcard:hover .tcard__who b, .tcard:hover blockquote, .tcard:hover .tcard__mark { color: var(--on-accent); }
+.tcard:hover .tcard__who small, .tcard:hover .tcard__need { color: rgba(12,12,12,.7); border-color: rgba(12,12,12,.18); }
+.tst--static { -webkit-mask-image: none; mask-image: none; cursor: auto; }
+.tst--static .tst__track { height: auto; display: flex; gap: 14px; overflow-x: auto; padding: 0 var(--gutter) 20px; perspective: none; scroll-snap-type: x mandatory; }
+.tst--static .tcard { position: relative; top: 0; flex: none; scroll-snap-align: start; }
+.tst--static .tcard[aria-hidden] { display: none; }
+@media (max-width: 767px) {
+  .tcard { --cw: 78vw; }
+  .tcard__in { min-height: 330px; padding: 22px; }
+  .tst__track { perspective: 900px; }
+  .tst { -webkit-mask-image: none; mask-image: none; }
+}

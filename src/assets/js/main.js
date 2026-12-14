@@ -444,6 +444,66 @@
     });
   });
 
+  /* ---------------- Audiences: curved quote carousel ---------------- */
+  $$('[data-tst]').forEach(root => {
+    const track = $('[data-tst-track]', root);
+    const cards = $$('.tcard', track);
+    if (!cards.length) return;
+    if (reduce) { root.classList.add('tst--static'); return; }
+    let cw = 0, step = 0, total = 0, vw = 0, arc = 0, maxH = 0;
+    let offset = 0, v = 0, running = false, hovering = false, raf = 0, last = 0;
+    let drag = null;
+    const BASE = 34; // px per second
+    const measure = () => {
+      vw = root.clientWidth;
+      cw = cards[0].offsetWidth;
+      step = cw + (vw < 768 ? 14 : 16);
+      total = step * cards.length;
+      arc = Math.min(110, vw * 0.065);
+      maxH = Math.max(...cards.map(c => c.offsetHeight));
+      track.style.height = (maxH + arc + 70) + 'px';
+      render();
+    };
+    const render = () => {
+      const half = vw / 2;
+      cards.forEach((c, i) => {
+        let x = ((i * step - offset) % total + total) % total;
+        x -= step * 2;
+        const t = Math.max(-1.6, Math.min(1.6, (x + cw / 2 - half) / half));
+        const a = Math.abs(t);
+        const y = arc * t * t;
+        const rot = -Math.sign(t) * Math.pow(Math.min(a, 1.4), 3) * 26;
+        c.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateY(${rot.toFixed(2)}deg)`;
+        c.style.setProperty('--sh', Math.max(0, Math.min(.92, (a - .55) * 1.5)).toFixed(3));
+        c.style.setProperty('--sdir', t > 0 ? '90deg' : '270deg');
+      });
+    };
+    const tick = now => {
+      const dt = Math.min(64, now - (last || now)) / 1000; last = now;
+      const target = hovering || drag ? 0 : BASE;
+      v += (target - v) * Math.min(1, dt * 4);
+      if (!drag) offset += v * dt;
+      render();
+      raf = running ? requestAnimationFrame(tick) : 0;
+    };
+    const start = () => { if (running) return; running = true; last = 0; raf = requestAnimationFrame(tick); };
+    const stopT = () => { running = false; cancelAnimationFrame(raf); };
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stopT()), { rootMargin: '100px' }).observe(root);
+    if (fine) { root.addEventListener('mouseenter', () => { hovering = true; }); root.addEventListener('mouseleave', () => { hovering = false; }); }
+    root.addEventListener('pointerdown', e => { drag = { x: e.clientX, o: offset, id: e.pointerId, moved: false }; });
+    window.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; root.classList.add('is-drag'); }
+      if (drag.moved) offset = drag.o - dx;
+    });
+    const end = () => { if (!drag) return; drag = null; root.classList.remove('is-drag'); };
+    window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+    window.addEventListener('resize', measure);
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  });
+
   /* ---------------- Process rail ---------------- */
   if (motion) {
     $$('[data-proc]').forEach(p => {

@@ -565,7 +565,7 @@
 
   if (fine && motion) {
     /* subtle tilt on framed cards */
-    $$('.cat, .aud, .spec').forEach(c => {
+    $$('.aud, .spec').forEach(c => {
       const rx = gsap.quickTo(c, 'rotationX', { duration: .8, ease: 'power3' });
       const ry = gsap.quickTo(c, 'rotationY', { duration: .8, ease: 'power3' });
       gsap.set(c, { transformPerspective: 900 });

@@ -1843,3 +1843,39 @@ body:not(:has(.phero:not(.phero--plain))) .hdr .brand img { filter: brightness(0
   .cat:hover .cat__img, .cat:focus-visible .cat__img { height: calc(var(--imgh) - 12%); }
 }
 @media (hover: none), (max-width: 760px) { .cat .cat__go { justify-self: stretch; } }
+/* Product cards v4: smooth hover, transforms and clip only (no layout changes) */
+@media (hover: hover) and (pointer: fine) {
+  .cat { --e: cubic-bezier(.22, 1, .36, 1); --d: .8s; --lift: 58px; }
+  .cat__img, .cat:hover .cat__img, .cat:focus-visible .cat__img {
+    top: var(--pad); left: var(--pad); right: var(--pad); inset-inline: var(--pad); height: var(--imgh); border-radius: 0; transform: none;
+    clip-path: inset(0 0 0 0 round 14px); transition: clip-path var(--d) var(--e); will-change: clip-path; }
+  .cat:hover .cat__img, .cat:focus-visible .cat__img { clip-path: inset(0 0 var(--lift) 0 round 14px); }
+  .cat__body { transition: transform var(--d) var(--e); will-change: transform; }
+  .cat:hover .cat__body, .cat:focus-visible .cat__body { transform: translateY(calc(var(--lift) * -1)); }
+  .cat .cat__go, .cat:hover .cat__go, .cat:focus-visible .cat__go {
+    position: absolute; left: 24px; right: 24px; bottom: 22px; width: auto; max-height: none; overflow: visible;
+    margin: 0 !important; padding: 14px 0 0 !important; border-top: 1px solid var(--line); }
+  .cat .cat__go { opacity: 0; transform: translateY(16px); transition: opacity .45s var(--e), transform var(--d) var(--e); }
+  .cat:hover .cat__go, .cat:focus-visible .cat__go { opacity: 1; transform: none; transition-delay: .08s, .04s; }
+  .cat .cat__go svg { transition: transform .6s var(--e); }
+  .cat { transition: box-shadow var(--d) var(--e), border-color var(--d) var(--e), transform var(--d) var(--e); }
+  .cat:hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) { .cat, .cat__img, .cat__body, .cat .cat__go { transition: none !important; } }
+/* v4 fix: link row stays in flow inside the body; body rests lowered with the row clipped below the card edge */
+@media (hover: hover) and (pointer: fine) {
+  .cat { --lift: 53px; }
+  .cat .cat__go, .cat:hover .cat__go, .cat:focus-visible .cat__go {
+    position: static; left: auto; right: auto; bottom: auto; width: 100%; height: 20px; line-height: 20px; box-sizing: content-box;
+    margin: 18px 0 0 !important; padding: 14px 0 0 !important; }
+  .cat__body { transform: translateY(var(--lift)); }
+  .cat:hover .cat__body, .cat:focus-visible .cat__body { transform: none; }
+}
+/* Brands band: just the photo, no green tint or green edge fades */
+.band { --bg: #121212; background: #121212; }
+.band::after { display: none; }
+.band__bg { filter: brightness(.42) saturate(.85) contrast(1.05); }
+.band .bmark { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 16px;
+  backdrop-filter: blur(10px) saturate(120%); -webkit-backdrop-filter: blur(10px) saturate(120%); }
+.band .bmark::after, .band .bmark::before { display: none; }
+.band .bmark small { color: rgba(244,241,235,.72); }

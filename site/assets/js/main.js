@@ -456,16 +456,8 @@
     if (reduce) { root.classList.add('tst--static'); return; }
     let cw = 0, step = 0, total = 0, vw = 0, arc = 0, maxH = 0;
     let offset = 0, v = 0, running = false, hovering = false, raf = 0, last = 0;
-    let drag = null, wheelAcc = 0;
+    let drag = null;
     const BASE = 34; // px per second
-    // Wheel over the cards slides them sideways instead of scrolling the page
-    track.setAttribute('data-lenis-prevent', '');
-    track.addEventListener('wheel', e => {
-      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      const px = e.deltaMode === 1 ? d * 32 : e.deltaMode === 2 ? d * vw : d;
-      e.preventDefault();
-      wheelAcc = Math.max(-1600, Math.min(1600, wheelAcc + px * 1.6));
-    }, { passive: false });
     const measure = () => {
       vw = root.clientWidth;
       cw = cards[0].offsetWidth;
@@ -495,9 +487,7 @@
       const dt = Math.min(64, now - (last || now)) / 1000; last = now;
       const target = hovering || drag ? 0 : BASE;
       v += (target - v) * Math.min(1, dt * 4);
-      const ws = wheelAcc * Math.min(1, dt * 9);
-      wheelAcc -= ws; if (Math.abs(wheelAcc) < 0.3) wheelAcc = 0;
-      if (!drag) offset += v * dt + ws;
+      if (!drag) offset += v * dt;
       render();
       raf = running ? requestAnimationFrame(tick) : 0;
     };

@@ -102,37 +102,51 @@
 {#- Lead magnet: the one green section. Von Restorff: it is the visually distinct block. -#}
 {%- macro lead_check() -%}
 <section class="lcheck" id="lead-time-check">
-  <div class="wrap lcheck__in">
-    <div class="lcheck__copy">
-      <p class="eyebrow eyebrow--light">Free lead-time check</p>
-      <h2 class="h2" data-reveal>Send your schedule. We will flag the long-lead items.</h2>
-      <p class="lede">Share a spec section, a takeoff or a schedule. Within one business day you get the items most likely to hold up your project, with current lead times and approved alternatives.</p>
-      <ol class="lcheck__steps">
-        <li><b>01</b>Upload what you have, in any format.</li>
-        <li><b>02</b>We review it against current manufacturer lead times.</li>
-        <li><b>03</b>You get a short risk list and a call if you want one.</li>
-      </ol>
+  <div class="lcheck__panel">
+    <div class="lcheck__glow" aria-hidden="true"></div>
+    <div class="lcheck__top">
+      <div>
+        <p class="lcheck__pill"><i></i>Free lead-time check</p>
+        <h2 class="h2" data-reveal>Send your schedule.<br>We flag the <em>long-lead items.</em></h2>
+      </div>
+      <p class="lede" data-reveal>Share a spec section, a takeoff or a schedule. Within one business day you get the items most likely to hold up your project, with current lead times and approved alternatives.</p>
     </div>
-    <div class="lcheck__card">
-      <form class="qform qform--mini" novalidate>
-        <input type="hidden" name="form_name" value="Lead-time check">
-        <input type="hidden" name="page_url"><input type="hidden" name="landing_page"><input type="hidden" name="referrer">
-        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
-        <input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="first_touch">
-        <label class="file file--big"><input type="file" name="files" multiple><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 11V2M4.5 5.5L8 2l3.5 3.5M2 11v3h12v-3"/></svg><span data-file-label>Drop a spec, takeoff or schedule<small>PDF, Excel, DWG or images</small></span></label>
-        <div class="fgrid">
-          <label class="f"><span>Work email <em>*</em></span><input type="email" name="email" autocomplete="email" required></label>
-          <label class="f"><span>Required on site by</span><input type="month" name="needed_by"></label>
+    <div class="lcheck__in">
+      <figure class="lcr" data-reveal aria-label="Sample lead-time risk report">
+        <figcaption class="lcr__head"><span><b>Lead-time risk report</b><small>Sample · Data hall, Phase 2</small></span><span class="lcr__tag">4 items flagged</span></figcaption>
+        <ul class="lcr__rows">
+          {%- for name, wks, pct, risk in [('Unitized curtain wall', 26, 100, 'High'), ('Metal composite panels', 16, 62, 'Watch'), ('Raised access floor', 11, 42, 'Watch'), ('Acoustic ceiling system', 4, 16, 'On track')] %}
+          <li class="lcr__row lcr__row--{{ risk|lower|replace(' ','-') }}" style="--p:{{ pct }}%;--i:{{ loop.index0 }}"><span class="lcr__n">{{ name }}</span><span class="lcr__bar"><i></i></span><span class="lcr__w">{{ wks }} wks</span><span class="lcr__r">{{ risk }}</span></li>
+          {%- endfor %}
+        </ul>
+        <p class="lcr__alt">{{ check() }}<span><b>Approved alternative found</b> for the curtain wall. Saves about 9 weeks.</span></p>
+      </figure>
+      <div class="lcheck__card">
+        <form class="qform qform--mini" novalidate>
+          <input type="hidden" name="form_name" value="Lead-time check">
+          <input type="hidden" name="page_url"><input type="hidden" name="landing_page"><input type="hidden" name="referrer">
+          <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
+          <input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="first_touch">
+          <label class="file file--big"><input type="file" name="files" multiple><span class="file__ico"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 11V2M4.5 5.5L8 2l3.5 3.5M2 11v3h12v-3"/></svg></span><span data-file-label>Drop a spec, takeoff or schedule<small>PDF, Excel, DWG or images</small></span></label>
+          <div class="fgrid">
+            <label class="f"><span>Work email <em>*</em></span><input type="email" name="email" autocomplete="email" placeholder="you@company.com" required></label>
+            <label class="f"><span>Required on site by</span><input type="month" name="needed_by"></label>
+          </div>
+          <button type="submit" class="btn btn--light btn--block"><span>Check my lead times</span>{{ arrow() }}</button>
+          <p class="fnote">Reply within one business day. No obligation.</p>
+        </form>
+        <div class="ok" role="status" aria-live="polite">
+          <p class="eyebrow eyebrow--light">Received</p>
+          <h3 class="h3">Thanks. Your lead-time review is on its way.</h3>
+          <pre data-captured></pre>
         </div>
-        <button type="submit" class="btn btn--primary btn--block"><span>Check my lead times</span>{{ arrow() }}</button>
-        <p class="fnote">Reply within one business day. No obligation.</p>
-      </form>
-      <div class="ok" role="status" aria-live="polite">
-        <p class="eyebrow">Received</p>
-        <h3 class="h3">Thanks. Your lead-time review is on its way.</h3>
-        <pre data-captured></pre>
       </div>
     </div>
+    <ol class="lcheck__steps">
+      <li><b>01</b><span>Upload what you have, in any format.</span></li>
+      <li><b>02</b><span>We check it against live lead times.</span></li>
+      <li><b>03</b><span>You get a short risk list, and a call if you want one.</span></li>
+    </ol>
   </div>
 </section>
 {%- endmacro -%}

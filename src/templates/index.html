@@ -123,25 +123,38 @@
 </section>
 
 {# 4. DATA CENTERS: the one black section #}
-<section class="dc" id="data-centers">
-  <div class="wrap">
-    <div class="dc__head">
-      <p class="eyebrow eyebrow--gold">Data centers</p>
-      <h2 class="h2" data-reveal>Built for the projects where a late delivery costs the most.</h2>
-      <p class="lede">Data halls run on tight phasing, controlled access and long-lead specified products. We plan the critical path items early and keep them moving, whether it is a new campus or a live facility upgrade.</p>
+<section class="dc" id="data-centers" data-dc>
+  <div class="dc__bg" aria-hidden="true"><img src="assets/img/dc-racks.webp" alt="" loading="lazy" width="1600" height="1000"></div>
+  <div class="wrap dc__in">
+    <div class="dc__top">
+      <div class="dc__head">
+        <p class="eyebrow eyebrow--gold">Data centers</p>
+        <h2 class="h2" data-reveal>Built for projects where a late delivery costs the most.</h2>
+      </div>
+      <div class="dc__aside" data-reveal>
+        <p class="dc__lede">Data halls run on tight phasing, controlled access and long-lead specified products. We plan the critical path early and keep it moving.</p>
+        <div class="dc__act">
+          {{ btn('Talk to a data center specialist', 'contact.html?project_type=Data%20center%2C%20new%20build', 'light', 'dc_specialist') }}
+          <a class="tlink tlink--light" href="data-center-evolution.html">Retrofit and expansion {{ arrow() }}</a>
+        </div>
+      </div>
     </div>
-    <div class="dc__grid">
-      <figure class="dc__img" data-reveal><img src="assets/img/dc-racks.webp" alt="Server racks with network cabling in a data hall" loading="lazy" width="800" height="900"></figure>
-      <ul class="dc__list" data-stagger>
-        <li><span>01</span><div><b>New builds and campus phases</b><p>Shell and envelope packages released in the order the building closes in.</p></div></li>
-        <li><span>02</span><div><b>Day 2 retrofit and expansion</b><p>Rapid-response sourcing for live facilities, with deliveries planned around access windows.</p></div></li>
-        <li><span>03</span><div><b>Containment, raised floors and technology interiors</b><p>Data hall interiors coordinated with power and cooling installs.</p></div></li>
-        <li><span>04</span><div><b>Long-lead risk review</b><p>We flag specified products that could hold up the schedule and propose approved alternatives.</p></div></li>
-      </ul>
-    </div>
-    <div class="dc__act">
-      {{ btn('Talk to a data center specialist', 'contact.html?project_type=Data%20center%2C%20new%20build', 'light', 'dc_specialist') }}
-      <a class="tlink tlink--light" href="data-center-evolution.html">Data center retrofit and expansion {{ arrow() }}</a>
+    <div class="dc__flow">
+      <ol class="dc__stages">
+        {% for k, t, dsc in [('New build','Campus phases','Shell and envelope packages released in the order the building closes in.'),('Fit-out','Data hall interiors','Containment, raised floors and tech interiors, sequenced with power and cooling.'),('Day 2','Retrofit and expansion','Rapid sourcing for live halls, delivered around access windows.')] %}
+        <li class="dc__st{% if loop.first %} is-on{% endif %}" data-dc-st style="--i:{{ loop.index0 }}" tabindex="0">
+          <i class="dc__bar" aria-hidden="true"><i></i></i>
+          <span class="dc__k"><em>0{{ loop.index }}</em>{{ k }}</span>
+          <b class="dc__t">{{ t }}</b>
+          <p class="dc__d">{{ dsc }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="dc__risk">
+        <span class="dc__pulse" aria-hidden="true"></span>
+        <b>Long-lead risk review at every stage.</b>
+        <span>We flag the slow items early and propose approved alternatives.</span>
+      </div>
     </div>
   </div>
 </section>

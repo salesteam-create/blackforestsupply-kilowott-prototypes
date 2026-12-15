@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/geist-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=30997f66b3">
+<link rel="stylesheet" href="assets/css/styles.css?v=537fa03a15">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Blackforest Supply","url":"https://www.thebfsupply.com/","logo":"https://www.thebfsupply.com/assets/img/bf-mark-dark.png",
 "description":"Specialty construction supplier and strategic supply partner for data centers and mission-critical projects, from pre-construction through closeout.",
@@ -237,25 +237,48 @@
   </div>
 </section>
 
-<section class="dc" id="data-centers">
-  <div class="wrap">
-    <div class="dc__head">
-      <p class="eyebrow eyebrow--gold">Data centers</p>
-      <h2 class="h2" data-reveal>Built for the projects where a late delivery costs the most.</h2>
-      <p class="lede">Data halls run on tight phasing, controlled access and long-lead specified products. We plan the critical path items early and keep them moving, whether it is a new campus or a live facility upgrade.</p>
+<section class="dc" id="data-centers" data-dc>
+  <div class="dc__bg" aria-hidden="true"><img src="assets/img/dc-racks.webp" alt="" loading="lazy" width="1600" height="1000"></div>
+  <div class="wrap dc__in">
+    <div class="dc__top">
+      <div class="dc__head">
+        <p class="eyebrow eyebrow--gold">Data centers</p>
+        <h2 class="h2" data-reveal>Built for projects where a late delivery costs the most.</h2>
+      </div>
+      <div class="dc__aside" data-reveal>
+        <p class="dc__lede">Data halls run on tight phasing, controlled access and long-lead specified products. We plan the critical path early and keep it moving.</p>
+        <div class="dc__act">
+          <a class="btn btn--light" href="contact.html?project_type=Data%20center%2C%20new%20build" data-track="dc_specialist"><span>Talk to a data center specialist</span><svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+          <a class="tlink tlink--light" href="data-center-evolution.html">Retrofit and expansion <svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+        </div>
+      </div>
     </div>
-    <div class="dc__grid">
-      <figure class="dc__img" data-reveal><img src="assets/img/dc-racks.webp" alt="Server racks with network cabling in a data hall" loading="lazy" width="800" height="900"></figure>
-      <ul class="dc__list" data-stagger>
-        <li><span>01</span><div><b>New builds and campus phases</b><p>Shell and envelope packages released in the order the building closes in.</p></div></li>
-        <li><span>02</span><div><b>Day 2 retrofit and expansion</b><p>Rapid-response sourcing for live facilities, with deliveries planned around access windows.</p></div></li>
-        <li><span>03</span><div><b>Containment, raised floors and technology interiors</b><p>Data hall interiors coordinated with power and cooling installs.</p></div></li>
-        <li><span>04</span><div><b>Long-lead risk review</b><p>We flag specified products that could hold up the schedule and propose approved alternatives.</p></div></li>
-      </ul>
-    </div>
-    <div class="dc__act">
-      <a class="btn btn--light" href="contact.html?project_type=Data%20center%2C%20new%20build" data-track="dc_specialist"><span>Talk to a data center specialist</span><svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
-      <a class="tlink tlink--light" href="data-center-evolution.html">Data center retrofit and expansion <svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+    <div class="dc__flow">
+      <ol class="dc__stages">
+        <li class="dc__st is-on" data-dc-st style="--i:0" tabindex="0">
+          <i class="dc__bar" aria-hidden="true"><i></i></i>
+          <span class="dc__k"><em>01</em>New build</span>
+          <b class="dc__t">Campus phases</b>
+          <p class="dc__d">Shell and envelope packages released in the order the building closes in.</p>
+        </li>
+        <li class="dc__st" data-dc-st style="--i:1" tabindex="0">
+          <i class="dc__bar" aria-hidden="true"><i></i></i>
+          <span class="dc__k"><em>02</em>Fit-out</span>
+          <b class="dc__t">Data hall interiors</b>
+          <p class="dc__d">Containment, raised floors and tech interiors, sequenced with power and cooling.</p>
+        </li>
+        <li class="dc__st" data-dc-st style="--i:2" tabindex="0">
+          <i class="dc__bar" aria-hidden="true"><i></i></i>
+          <span class="dc__k"><em>03</em>Day 2</span>
+          <b class="dc__t">Retrofit and expansion</b>
+          <p class="dc__d">Rapid sourcing for live halls, delivered around access windows.</p>
+        </li>
+      </ol>
+      <div class="dc__risk">
+        <span class="dc__pulse" aria-hidden="true"></span>
+        <b>Long-lead risk review at every stage.</b>
+        <span>We flag the slow items early and propose approved alternatives.</span>
+      </div>
     </div>
   </div>
 </section>
@@ -613,7 +636,7 @@
 <script src="assets/js/vendor/gsap.min.js" defer></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/vendor/lenis.min.js" defer></script>
-<script src="assets/js/main.js?v=30997f66b3" defer></script>
+<script src="assets/js/main.js?v=537fa03a15" defer></script>
 <script>window.BF_PLANNER = {"adaptive-technology-interiors": {"image": "bf-adaptive.webp", "kind": "group", "name": "Adaptive Technology Interior Solutions", "need": ["technology"], "stage": ["precon", "procure", "build", "day2"], "type": ["datacenter", "commercial", "healthcare"]}, "data-center-evolution": {"image": "bf-datacenter.webp", "kind": "service", "name": "Data Center Evolution", "need": ["technology", "envelope", "exterior"], "stage": ["day2", "build"], "type": ["datacenter"]}, "envelope-performance-components": {"image": "bf-envelope.webp", "kind": "group", "name": "Envelope Performance Components", "need": ["exterior", "envelope"], "stage": ["precon", "procure", "build", "day2"], "type": ["datacenter", "commercial", "industrial", "healthcare"]}, "exterior-architectural-systems": {"image": "bf-exterior.webp", "kind": "group", "name": "Exterior Architectural Systems", "need": ["exterior"], "stage": ["precon", "procure", "build"], "type": ["datacenter", "commercial", "industrial", "healthcare"]}, "high-end-interior-finishes": {"image": "bf-interior.webp", "kind": "group", "name": "High-End Interior Architectural Finishes", "need": ["interior"], "stage": ["precon", "procure", "build"], "type": ["commercial", "healthcare", "datacenter"]}, "operational-construction-support": {"image": "bf-operational.webp", "kind": "service", "name": "Operational Construction Support", "need": ["equipment"], "stage": ["build"], "type": ["datacenter", "commercial", "industrial", "healthcare"]}, "prefabricated-modular-solutions": {"image": "bf-prefab.webp", "kind": "service", "name": "Prefabricated \u0026 Modular Solutions", "need": ["prefab"], "stage": ["precon", "procure"], "type": ["datacenter", "healthcare", "commercial"]}};</script>
 </body>
 </html>

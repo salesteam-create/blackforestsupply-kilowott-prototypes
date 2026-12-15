@@ -481,4 +481,37 @@
     });
     var mega = d.getElementById('mega'); if (mega) mega.addEventListener('mouseleave', function () { show('default'); });
   })();
+  // Data centers: cycle the active stage while the section is in view
+  (function () {
+    var sec = d.querySelector('[data-dc]'); if (!sec) return;
+    var sts = Array.prototype.slice.call(sec.querySelectorAll('[data-dc-st]')); if (!sts.length) return;
+    var rm = w.matchMedia('(prefers-reduced-motion: reduce)').matches, gs = !!w.gsap;
+    var at = 0, tm = null, live = false, held = false, DUR = 5;
+    function paint(i) {
+      at = i;
+      sts.forEach(function (s, k) {
+        s.classList.toggle('is-on', k === i); s.classList.toggle('is-done', k < i);
+        var b = s.querySelector('.dc__bar i'); if (gs) gw.killTweensOf(b);
+        if (k !== i) b.style.transform = k < i ? 'scaleX(1)' : 'scaleX(0)';
+      });
+      var row = sts[0].parentNode;
+      if (row.scrollWidth > row.clientWidth + 4 && !held) row.scrollTo({ left: sts[i].offsetLeft - sts[0].offsetLeft, behavior: rm ? 'auto' : 'smooth' });
+      var bar = sts[i].querySelector('.dc__bar i');
+      if (gs && !rm && !held) gw.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: 'none' }); else bar.style.transform = 'scaleX(1)';
+    }
+    var gw = w.gsap;
+    function loop() { clearTimeout(tm); if (!live || held || rm) return; tm = setTimeout(function () { paint((at + 1) % sts.length); loop(); }, DUR * 1000); }
+    sts.forEach(function (s, k) {
+      s.addEventListener('mouseenter', function () { held = true; clearTimeout(tm); paint(k); });
+      s.addEventListener('focus', function () { held = true; clearTimeout(tm); paint(k); });
+      s.addEventListener('click', function () { held = true; clearTimeout(tm); paint(k); });
+    });
+    sec.querySelector('.dc__stages').addEventListener('mouseleave', function () { held = false; paint(at); loop(); });
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { sec.classList.add('is-in'); if (!live) { live = true; paint(at); loop(); } }
+        else { live = false; clearTimeout(tm); }
+      });
+    }, { threshold: 0.35 }).observe(sec);
+  })();
 })();

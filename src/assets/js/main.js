@@ -143,6 +143,9 @@
         fillBar(cur); if (!reduce) schedule();
       };
       ths.forEach(function (t, k) { t.addEventListener('click', function () { heroGo(k); track('hero_video', { slide: k + 1 }); }); });
+      var hPrev = $('[data-hero-prev]', hero), hNext = $('[data-hero-next]', hero);
+      if (hPrev) hPrev.addEventListener('click', function () { heroGo((cur - 1 + slides.length) % slides.length); track('hero_video', { dir: 'prev' }); });
+      if (hNext) hNext.addEventListener('click', function () { heroGo((cur + 1) % slides.length); track('hero_video', { dir: 'next' }); });
       playV(0);
       if (slides.length > 1 && !reduce) { if (vids[1]) vids[1].preload = 'auto'; fillBar(0); schedule(); }
       if (hasG && !reduce) {

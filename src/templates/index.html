@@ -30,13 +30,8 @@
     </div>
     <div class="hero__side">
       <p class="hero__lede">We plan, source and deliver specialized building systems, plus managed jobsite equipment, data center retrofits and prefab assemblies, for teams who cannot afford a late package.</p>
-      <div class="hero__reel">
-        <div class="hero__thumbs" role="group" aria-label="Hero videos">
-          {% for img, lbl in [('hero-canyon-poster.webp','Exterior systems'),('hero-kitchen-poster.webp','Interior finishes'),('hero-pod-poster.webp','Prefab and modular')] %}
-          <button type="button" class="hero__th{% if loop.first %} is-on{% endif %}" data-hero-go="{{ loop.index0 }}" aria-label="Show video {{ loop.index }}: {{ lbl }}"><img src="assets/img/{{ img }}" alt="" width="160" height="90"><i></i></button>
-          {% endfor %}
-        </div>
-        <div class="hero__now"><span>Now showing</span><b data-hero-lbl>Exterior systems</b><em data-hero-n>01 / 03</em></div>
+      <div class="hero__bars" role="group" aria-label="Hero videos">
+        {% for lbl in ['Exterior systems','Interior finishes','Prefab and modular'] %}<button type="button" class="hero__bar{% if loop.first %} is-on{% endif %}" data-hero-go="{{ loop.index0 }}" aria-label="Show video {{ loop.index }}: {{ lbl }}"><i></i></button>{% endfor %}
       </div>
     </div>
   </div>

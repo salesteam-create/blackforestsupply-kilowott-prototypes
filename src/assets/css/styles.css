@@ -895,21 +895,15 @@ html:not(.js) .fx__s+.fx__s{margin-top:40px}
 .btn--glass:hover{background:rgba(255,255,255,.22);color:#fff}
 .hero__micro{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:var(--fs-sm);color:rgba(255,255,255,.75)}
 .hero__micro svg{color:var(--gold-l)}
+.hero__bars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hero__bar{position:relative;width:100%;height:16px;cursor:pointer;background:none}
+.hero__bar::before,.hero__bar i{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:2px}
+.hero__bar::before{background:rgba(255,255,255,.3)}
+.hero__bar i{z-index:1;background:#fff;transform:scaleX(0);transform-origin:left}
+.hero__bar:hover::before{background:rgba(255,255,255,.55)}
+.hero__bar:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
 .hero__side{display:flex;flex-direction:column;gap:20px}
 .hero__lede{font-size:.9375rem;line-height:1.6;color:rgba(255,255,255,.85)}
-.hero__reel{padding:10px;border-radius:20px;background:rgba(20,20,20,.28);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
-.hero__thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.hero__th{position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;cursor:pointer;opacity:.55;transition:opacity .4s var(--e),transform .4s var(--e)}
-.hero__th:hover{opacity:.85}
-.hero__th.is-on{opacity:1}
-.hero__th img{width:100%;height:100%;object-fit:cover}
-.hero__th i{position:absolute;z-index:1;left:8px;right:8px;bottom:6px;height:2px;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:left}
-.hero__th::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
-.hero__th:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
-.hero__now{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 12px;padding:12px 6px 4px}
-.hero__now span{grid-column:1/-1;font-size:.75rem;color:rgba(255,255,255,.6)}
-.hero__now b{font-family:var(--f-head);font-weight:500;font-size:1rem;color:#fff}
-.hero__now em{font-style:normal;font-family:var(--f-mono);font-size:.6875rem;color:rgba(255,255,255,.6)}
 @media (min-width:992px) and (max-width:1240px){
   .hero__grid{grid-template-columns:minmax(0,1fr) 300px;gap:32px}
 }

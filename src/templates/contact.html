@@ -1,55 +1,43 @@
 {% extends "base.html" %}
-{% from "_macros.html" import arrow, check, sec_head, quote_form %}
+{% from "_macros.html" import arrow, check, btn, quote_form %}
 {% block main %}
-<section class="phero phero--plain">
+<section class="sec sec--top">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb" data-hero-in><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
-    <h1 data-split="hero" style="max-width:15ch">Request a quote or talk to a specialist<em class="bang">.</em></h1>
-    <p class="lede" style="margin-top:22px" data-hero-in>Send drawings for pricing, or book a short call to talk through the right system for your project.</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+    <div class="contact">
+      <div class="contact__side">
+        <p class="eyebrow">Request a quote</p>
+        <h1 class="h1 h1--md" data-split>Tell us what you are building and when it has to be on site.</h1>
+        <p class="lede">Three short steps. A specialist replies within one business day with pricing, confirmed lead times and any long-lead risks we see.</p>
+        <div class="next-box">
+          <p class="uses__h">What happens next</p>
+          <ol class="next">
+            <li><b>1</b><span>We confirm we have what we need, usually the same day.</span></li>
+            <li><b>2</b><span>A specialist reviews your scope for long-lead risk.</span></li>
+            <li><b>3</b><span>You get pricing, lead times and alternatives.</span></li>
+          </ol>
+        </div>
+        <ul class="reach">
+          <li><span>Call</span><a href="tel:+16145550142" data-track="phone">(614) 555-0142</a></li>
+          <li><span>Email</span><a href="mailto:quotes@thebfsupply.com" data-track="email">quotes@thebfsupply.com</a></li>
+          <li><span>Visit</span><address>1650 Watermark Dr, Columbus, OH 43215</address></li>
+        </ul>
+      </div>
+      <div class="contact__form" id="quote">
+        {{ quote_form('Contact page quote', '', items) }}
+      </div>
+    </div>
   </div>
 </section>
 
-{{ quote_form(categories, form_name='Contact page quote', title='Request a quote', image='crane-panel.webp') }}
-
-<section class="sec finder" id="book">
-  <div class="wrap">
-    {{ sec_head('Book a consultation', 'Choose a topic and the times that suit you. A specialist confirms by email. For complex projects, this is the fastest way to the right answer.') }}
-    <div class="contact">
-      <div class="form frame" data-reveal>
-        <form class="qform" data-form="Consultation booking" action="thank-you.html" method="get" novalidate>
-          <div class="f f--full" style="margin-bottom:22px"><span class="lbl">Discussion topic</span>
-            <div class="opts" style="margin-top:6px">
-              {% for t in ['Product selection','Specification and submittals','Pricing and lead times','Data center or prefab project','Something else'] %}
-              <label class="opt"><input type="radio" name="topic" value="{{ t }}" {% if loop.first %}checked{% endif %}><span>{{ t }}</span></label>
-              {% endfor %}
-            </div>
-          </div>
-          <div class="f f--full" style="margin-bottom:22px"><span class="lbl">Preferred times <span class="muted" style="font-weight:400">(choose any)</span></span>
-            <div class="slots" data-slots style="margin-top:6px"></div>
-          </div>
-          <div class="form__grid">
-            <div class="f"><label for="b-name">Full name <i>*</i></label><input id="b-name" name="name" autocomplete="name" required placeholder="Jordan Miller"></div>
-            <div class="f"><label for="b-company">Company <i>*</i></label><input id="b-company" name="company" autocomplete="organization" required placeholder="Miller Construction"></div>
-            <div class="f"><label for="b-email">Work email <i>*</i></label><input id="b-email" type="email" name="email" autocomplete="email" required placeholder="you@company.com"></div>
-            <div class="f"><label for="b-phone">Phone</label><input id="b-phone" type="tel" name="phone" autocomplete="tel" placeholder="(000) 000-0000"></div>
-            <div class="f f--full"><label for="b-msg">What would you like to discuss?</label><textarea id="b-msg" name="message" placeholder="Project, building type and timing"></textarea></div>
-          </div>
-          <input type="hidden" name="form_name" value="Consultation booking"><input type="hidden" name="page_url"><input type="hidden" name="landing_page"><input type="hidden" name="referrer"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="first_touch">
-          <div class="form__foot"><button class="btn btn--light btn--block" type="submit">Request this consultation {{ arrow() }}</button><p class="form__note">We confirm one of your chosen times by email.</p></div>
-        </form>
-        <div class="ok" role="status" aria-live="polite"><span class="tag">Request received</span><h3>Thanks, we will confirm a time by email.</h3><p>Prototype only: this is what the form captured.</p><pre data-captured></pre></div>
-      </div>
-      <div class="apps__list frame" data-reveal>
-        <span class="eyebrow">Direct contact</span>
-        <h2 style="margin-top:16px;font-size:clamp(1.6rem,1.1rem + 1.4vw,2.4rem)">Prefer to call or email?</h2>
-        <ul>
-          <li><a href="tel:+16145550142" data-track="phone">(614) 555-0142</a><span>PHONE</span></li>
-          <li><a href="mailto:quotes@thebfsupply.com" data-track="email">quotes@thebfsupply.com</a><span>EMAIL</span></li>
-          <li>1650 Watermark Dr, Columbus, OH 43215<span>HQ</span></li>
-          <li>Monday to Friday, 7:30 am to 5:00 pm ET<span>HOURS</span></li>
-        </ul>
-      </div>
+<section class="sec sec--grey sec--tight">
+  <div class="wrap consult">
+    <div>
+      <p class="eyebrow">Earlier in the project?</p>
+      <h2 class="h3">Book a 20-minute pre-construction call.</h2>
+      <p class="lede">Walk through the spec with a specialist before it goes to bid. Pick a time and we will confirm by email.</p>
     </div>
+    <div class="slots" data-slots aria-label="Available times"></div>
   </div>
 </section>
 {% endblock %}

@@ -1,12 +1,13 @@
 {% extends "base.html" %}
-{% from "_macros.html" import arrow %}
+{% from "_macros.html" import btn %}
 {% block main %}
-<section class="solo">
-  <div>
-    <div class="solo__big" aria-hidden="true" data-hero-in>404</div>
-    <h1 data-split="hero">This page is not on the drawings<em class="bang">.</em></h1>
-    <p class="lede" data-hero-in>The link may be old, or the page has moved. Try a product category or send us a quote request.</p>
-    <div data-hero-in><a class="btn btn--light" href="index.html#products">See all products {{ arrow() }}</a><a class="btn btn--ghost" href="contact.html">Request a quote</a></div>
+<section class="sec sec--top solo">
+  <div class="wrap">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="h1 h1--md">This page is not on the schedule.</h1>
+    <p class="lede">It may have moved when we reorganized our building systems. Try one of these instead.</p>
+    <div class="hero__act">{{ btn('Back to home', 'index.html', 'primary') }}<a class="btn btn--line" href="contact.html"><span>Request a quote</span></a></div>
+    <ul class="solo__links">{% for it in items %}<li><a class="tlink" href="{{ it.slug }}.html">{{ it.name }}</a></li>{% endfor %}</ul>
   </div>
 </section>
 {% endblock %}

@@ -1,72 +1,53 @@
 {% extends "base.html" %}
-{% from "_macros.html" import arrow, check, sec_head, cta_strip %}
+{% from "_macros.html" import arrow, check, btn, head, final_cta %}
 {% block main %}
-<section class="phero" data-hero>
-  <div class="phero__img" style="background-image:url('assets/img/hero-columbus.webp')" data-hero-img></div>
-  <div class="hero__shade"></div>
-  <div class="wrap phero__grid">
-    <div>
-      <nav class="crumbs" aria-label="Breadcrumb" data-hero-in><a href="index.html">Home</a><span aria-hidden="true">/</span><span>About</span></nav>
-      <h1 data-split="hero">A strategic supply partner, based in Columbus<em class="bang">.</em></h1>
-      <p class="lede" style="margin-top:22px;color:var(--text-2)" data-hero-in>We solve procurement pain, reduce schedule risk, hold critical inventory and bring the technical expertise that reactive sourcing simply cannot offer.</p>
-    </div>
-    <aside class="hero__card frame" data-hero-in>
-      <span class="tag">Headquarters</span>
-      <dl><div><dt>HQ</dt><dd>1650 Watermark Dr, Columbus, OH 43215</dd></div><div><dt data-count="4">4</dt><dd>Brands supplied</dd></div><div><dt data-count="4">4</dt><dd>Capability pillars</dd></div></dl>
-    </aside>
-  </div>
-</section>
-
-<section class="sec">
+<section class="dhero">
   <div class="wrap">
-    <span class="eyebrow" data-reveal>Our mission</span>
-    <p class="mission" style="margin-top:28px" data-scrub-words>Providing specialty building systems and operational infrastructure solutions for mission-critical environments.</p>
-  </div>
-</section>
-
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head"><h2 data-split>Four pillars. One mission.</h2><p class="lede" data-reveal>Specialized solutions built around complex, high-stakes construction needs.</p></div>
-    <div class="pillars" data-stagger>
-      {% for p in [
-        ('bf-specialty.webp','Specialty Building Systems','Technical specialty envelope and architectural finish partner: air barriers, facade systems, expansion joints and more.'),
-        ('bf-operational.webp','Operational Construction Support','Managed jobsite equipment and facilities aligned with construction management.'),
-        ('bf-datacenter.webp','Data Center Evolution','Embedded rapid-response retrofit and expansion partner for ongoing Day 2 infrastructure and continuing upgrades.'),
-        ('bf-prefab.webp','Prefabricated & Modular Solutions','Specialty systems integration focused on repeatability, schedule sensitivity, labor reduction and offsite QA/QC.')
-      ] %}
-      <article class="pillar frame"><div class="pillar__img"><img src="assets/img/{{ p[0] }}" alt="" loading="lazy"></div><div class="pillar__b"><span>0{{ loop.index }}</span><h3>{{ p[1] }}</h3><p>{{ p[2] }}</p></div></article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="sec finder">
-  <div class="wrap">
-    <div class="sec-head"><h2 data-split>How we work</h2><p class="lede" data-reveal>Value-driven support that performs, from pre-construction through closeout.</p></div>
-    <div class="values" data-stagger>
-      {% for v in [
-        ('Specialized solutions','We provide engineered systems matched to each project\'s performance, design and schedule needs.'),
-        ('Long-term partnerships','We partner with your team from pre-construction through closeout, not just on the purchase order.'),
-        ('Operational reliability','We hold inventory and plan ahead so your schedule does not slip.'),
-        ('Technical guidance built in','Coordination support, submittals and problem-solving come with every project.')
-      ] %}
-      <div class="value"><span>0{{ loop.index }}</span><div><h3>{{ v[0] }}</h3><p>{{ v[1] }}</p></div></div>
-      {% endfor %}
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav>
+    <div class="dhero__in">
+      <div class="dhero__copy">
+        <p class="eyebrow">About Blackforest Supply</p>
+        <h1 class="h1 h1--md" data-split>We exist so the critical package is never the reason a project slips.</h1>
+        <p class="lede lede--lg">Blackforest Supply is a specialty construction supplier based in Columbus, Ohio. We work with contractors and owners on data centers and other mission-critical projects, as a supply partner rather than a vendor.</p>
+        <div class="hero__act">{{ btn('Talk to our team', 'contact.html', 'primary', 'about_quote') }}</div>
+      </div>
+      <figure class="dhero__img" data-reveal><img src="assets/img/team-onsite.webp" alt="Blackforest Supply team reviewing work on a jobsite" width="900" height="700"></figure>
     </div>
   </div>
 </section>
 
 <section class="sec">
-  <div class="wrap mkts" style="align-items:center">
-    <div>
-      <span class="eyebrow" data-reveal>Service area</span>
-      <h2 style="margin:18px 0" data-split>Supplied from Columbus, Ohio<em class="bang">.</em></h2>
-      <p class="lede" data-reveal>From our Columbus base we supply contractors, GCs and metal building builders. Add your project ZIP code to any quote request and we will confirm delivery options for your site.</p>
-      <ul class="checks" style="margin-top:28px" data-stagger><li>{{ check() }}ATAS, Central States, CENTRIA and S-5! from one source</li><li>{{ check() }}Quote response within one business day</li><li>{{ check() }}Delivery coordinated with your schedule</li></ul>
-    </div>
-    <div class="apps__media frame" data-clip style="min-height:460px"><img src="assets/img/site-crew.webp" alt="Aerial view of a construction site with a crane" loading="lazy" data-parallax="8"></div>
+  <div class="wrap story">
+    <p class="eyebrow">Our approach</p>
+    <p class="story__big" data-reveal>Most suppliers wait for a purchase order. We start earlier, reviewing the spec for long-lead risk, holding critical stock and planning releases around the install sequence. Then we stay involved until closeout.</p>
   </div>
 </section>
 
-{{ cta_strip() }}
+<section class="sec sec--grey">
+  <div class="wrap">
+    {{ head('What we stand for', '', 'Values', 'shead--c') }}
+    <ul class="vals" data-stagger>
+      <li><span>01</span><b class="h4">Specialized solutions</b><p>Building systems for the complex parts of a project, not commodity materials.</p></li>
+      <li><span>02</span><b class="h4">Long-term partnerships</b><p>We measure success by the second and third project with the same team.</p></li>
+      <li><span>03</span><b class="h4">Operational reliability</b><p>Critical stock on hand and a plan for every long-lead item.</p></li>
+      <li><span>04</span><b class="h4">Technical guidance</b><p>Practical advice on specifications, alternatives and installation details.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap why">
+    <figure class="why__img" data-reveal><img src="assets/img/hero-columbus.webp" alt="Columbus, Ohio skyline" loading="lazy" width="800" height="600"></figure>
+    <div>
+      {{ head('Based in Columbus. Working wherever the project is.', 'Columbus sits within a day of much of the Midwest data center market. We support projects across Ohio and the region, and nationally for data center and mission-critical work.', 'Where we work') }}
+      <ul class="ticks">
+        <li>{{ check() }}Critical stock held in Columbus for fast release</li>
+        <li>{{ check() }}Data center, healthcare, commercial and industrial projects</li>
+        <li>{{ check() }}Pre-construction through closeout</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{{ final_cta('Starting a mission-critical project?', 'Tell us about it early. The sooner we see the spec, the more schedule risk we can take out.') }}
 {% endblock %}

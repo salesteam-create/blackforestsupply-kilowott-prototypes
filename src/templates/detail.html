@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% from "_macros.html" import arrow, check, btn, head, faq, quote_form, final_cta %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.thebfsupply.com/"},{"@type":"ListItem","position":2,"name":{{ it.name | tojson }},"item":"https://www.thebfsupply.com/{{ it.slug }}"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":{{ it.name | tojson }},"description":{{ it.lede | tojson }},"provider":{"@type":"Organization","name":"Blackforest Supply"},"areaServed":"US"}
+</script>
+{% endblock %}
+{% block main %}
+<section class="dhero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#solutions">{{ 'Building systems' if it.kind == 'group' else 'Services' }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ it.name }}</span></nav>
+    <div class="dhero__in">
+      <div class="dhero__copy">
+        <p class="eyebrow"><span class="dhero__n">{{ it.num }}</span>{{ it.name }}</p>
+        <h1 class="h1 h1--md" data-split>{{ it.h1 }}</h1>
+        <p class="lede lede--lg">{{ it.lede }}</p>
+        <div class="hero__act">
+          {{ btn('Request a quote', '#quote', 'primary', 'detail_quote') }}
+          <a class="btn btn--line" href="index.html#lead-time-check" data-track="detail_leadcheck"><span>Free lead-time check</span></a>
+        </div>
+        <p class="micro">{{ check() }} Reply within one business day</p>
+      </div>
+      <figure class="dhero__img" data-reveal><img src="assets/img/{{ it.image }}" alt="{{ it.alt }}" width="900" height="700" fetchpriority="high"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split-head">
+      {{ head("What's included", '', 'Systems we supply') }}
+      <p class="lede">Every package is quoted complete, with the trim, fasteners and accessories that usually get missed.</p>
+    </div>
+    <ul class="sys" data-stagger>
+      {% for s in it.systems %}
+      <li><span class="sys__n">{{ '%02d' % loop.index }}</span><b>{{ s.name }}</b><p>{{ s.text }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--grey">
+  <div class="wrap why">
+    <div>
+      {{ head('Why source it through Blackforest', '', 'How we keep it on schedule') }}
+      <div class="uses">
+        <p class="uses__h">Where it is used</p>
+        <ul>{% for u in it.uses %}<li>{{ u }}</li>{% endfor %}</ul>
+      </div>
+      {% if it.brands %}
+      <div class="uses">
+        <p class="uses__h">Manufacturers we supply</p>
+        <ul class="uses__b">{% for b in it.brands %}<li>{{ b }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+    </div>
+    <ol class="proof" data-stagger>
+      {% for p in it.proof %}
+      <li><span>{{ '%02d' % loop.index }}</span><div><b class="h4">{{ p.t }}</b><p>{{ p.d }}</p></div></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{{ faq(it.faq, 'Common questions') }}
+
+<section class="sec sec--grey" id="quote">
+  <div class="wrap qwrap">
+    <div class="qwrap__side">
+      <p class="eyebrow">Request a quote</p>
+      <h2 class="h3 qwrap__h">Get pricing and confirmed lead times for {{ it.name | lower }}.</h2>
+      <ol class="next">
+        <li><b>1</b><span>Tell us the scope and when it has to be on site.</span></li>
+        <li><b>2</b><span>A specialist reviews it for long-lead risk.</span></li>
+        <li><b>3</b><span>You get pricing, lead times and alternatives within one business day.</span></li>
+      </ol>
+      <p class="qwrap__alt">Prefer to talk? <a class="tlink" href="tel:+16145550142" data-track="phone">(614) 555-0142</a></p>
+    </div>
+    <div class="qwrap__form">{{ quote_form(it.name ~ ' quote', it.name, items) }}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split-head">
+      {{ head('Often sourced together', '', 'Related') }}
+    </div>
+    <div class="svc svc--{{ related | length }}" data-stagger>
+      {% for s in related %}
+      <a class="svc__card" href="{{ s.slug }}.html">
+        <span class="svc__img"><img src="assets/img/{{ s.image }}" alt="{{ s.alt }}" loading="lazy" width="600" height="420"></span>
+        <span class="svc__body">
+          <span class="svc__n">{{ s.num }}</span>
+          <b class="h4">{{ s.name }}</b>
+          <span class="svc__d">{{ s.short }}</span>
+          <span class="tlink">Learn more {{ arrow() }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ final_cta() }}
+{% endblock %}

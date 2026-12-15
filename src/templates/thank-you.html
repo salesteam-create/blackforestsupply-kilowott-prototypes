@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% from "_macros.html" import arrow %}
+{% from "_macros.html" import btn %}
 {% block main %}
-<section class="solo">
-  <div>
-    <span class="tag" data-hero-in>Request received</span>
-    <h1 data-split="hero">Thanks. Your request is with our team<em class="bang">.</em></h1>
-    <p class="lede" data-hero-in>A specialist will reply within one business day. If it is urgent, call (614) 555-0142.</p>
-    <div data-hero-in><a class="btn btn--light" href="index.html#products">Browse products {{ arrow() }}</a><a class="btn btn--ghost" href="index.html">Back to home</a></div>
+<section class="sec sec--top solo">
+  <div class="wrap">
+    <p class="eyebrow">Request received</p>
+    <h1 class="h1 h1--md">Thank you. A specialist will reply within one business day.</h1>
+    <p class="lede">Need it sooner? Call (614) 555-0142.</p>
+    <div class="hero__act">{{ btn('Back to home', 'index.html', 'primary') }}<a class="btn btn--line" href="index.html#solutions"><span>Browse building systems</span></a></div>
   </div>
 </section>
 {% endblock %}

@@ -1036,3 +1036,73 @@ html:not(.js) .fx__s+.fx__s{margin-top:40px}
 .hero__arr:hover{background:#fff;color:var(--ink);border-color:#fff}
 .hero__arr:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
 @media (max-width:991px){.hero__nav{padding:0 0 16px}}
+
+/* ===== Line system across sections ===== */
+:root{--ln:rgba(17,17,17,.1);--lx:rgba(17,17,17,.5);--gx:calc(max(0px,(100% - var(--max)) / 2) + var(--gut))}
+.cx,.sec--black,.fcta,.ftr{--ln:rgba(255,255,255,.13);--lx:rgba(255,255,255,.7)}
+.has-guides{position:relative;isolation:isolate}
+.has-guides::before{content:"";position:absolute;top:0;bottom:0;left:var(--gx);right:var(--gx);border-left:1px solid var(--ln);border-right:1px solid var(--ln);pointer-events:none;z-index:-1}
+/* Rule at the top of each section */
+.rule{position:absolute;top:0;left:0;right:0;pointer-events:none;z-index:1}
+.rule__ln{position:absolute;top:0;left:0;right:0;height:1px;background:var(--ln)}
+.rule__in{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.rule__x{position:absolute;top:-5px;width:11px;height:11px}
+.rule__x::before,.rule__x::after{content:"";position:absolute;background:var(--lx)}
+.rule__x::before{left:5px;top:0;width:1px;height:11px}
+.rule__x::after{top:5px;left:0;width:11px;height:1px}
+.rule__x--l{left:calc(var(--gut) - 5px)}
+.rule__x--r{right:calc(var(--gut) - 6px)}
+.rule__n,.rule__t{position:absolute;top:18px;font-size:.75rem;font-weight:500;letter-spacing:0;text-transform:uppercase;color:var(--lx)}
+.rule__n{left:calc(var(--gut) + 18px);font-variant-numeric:tabular-nums}
+.rule__t{right:calc(var(--gut) + 18px)}
+.cx.has-guides,.lcheck.has-guides{position:relative}
+.lcheck .rule__n,.lcheck .rule__t{display:none}
+/* Crop marks */
+.crop{position:absolute;inset:-14px;pointer-events:none;z-index:2}
+.crop b{position:absolute;width:16px;height:16px;border:0 solid var(--lx)}
+.crop b:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
+.crop b:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+.crop b:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.crop b:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.fx{position:relative}
+.lcheck__panel>.crop{inset:18px;--lx:rgba(255,255,255,.35)}
+/* Section-specific line work */
+.svx .split-head{padding-bottom:clamp(28px,3vw,40px);border-bottom:1px solid var(--ln)}
+.cx__head{padding-bottom:clamp(24px,3vw,36px);border-bottom:1px solid var(--ln)}
+#roles .split-head,#how-we-work .split-head{position:relative}
+/* FAQ: two columns, numbered ruled list */
+.faqx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.faqx__head{position:sticky;top:calc(var(--hdr) + 32px)}
+.faqx__head .lede{margin-top:var(--lede-gap)}
+.faqx .faq__more{text-align:left;margin-top:28px}
+.faqx .faq{max-width:none;margin:0}
+.qa .q::before{display:none}
+.qa__n{flex:none;width:36px;font-size:.8125rem;font-weight:500;color:var(--gold-d);font-variant-numeric:tabular-nums}
+.qa__a p{padding-left:44px}
+@media (max-width:991px){.faqx{grid-template-columns:1fr;gap:32px}.faqx__head{position:static}}
+/* Final CTA: framed like the hero */
+.fcta__lines{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fcta__lbox{position:absolute;inset:0;max-width:var(--max);margin:0 auto}
+.fcta .hl{background:rgba(255,255,255,.15)}
+.fl--t{top:16%}.fl--b{bottom:16%}
+.fl--l{left:var(--gut)}.fl--r{right:var(--gut)}
+.fcta .hx{opacity:1;animation:none}
+.fx--lt{top:16%;left:var(--gut)}.fx--rt{top:16%;left:calc(100% - var(--gut))}
+.fx--lb{top:84%;left:var(--gut)}.fx--rb{top:84%;left:calc(100% - var(--gut))}
+.fcta .hl--h,.fcta .hl--v{animation:none}
+.fcta__spec{position:absolute;bottom:calc(84% + 18px);right:calc(var(--gut) + 24px);text-align:right;font-size:.9375rem;color:#fff}
+.fcta__spec span{display:block;font-size:.75rem;font-weight:500;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px}
+.fcta__in{position:relative;z-index:1;padding-left:calc(var(--gut) + clamp(0px,3vw,40px))}
+/* Footer: columns divided by hairlines */
+@media (min-width:1025px){
+  .ftr__grid{gap:0}
+  .ftr__grid>*{padding:0 28px}
+  .ftr__grid>*:first-child{padding-left:0}
+  .ftr__grid>*+*{border-left:1px solid var(--ln)}
+}
+@media (max-width:767px){
+  .has-guides::before{display:none}
+  .rule__n{left:var(--gut)}.rule__t{right:var(--gut)}
+  .fl--l,.fl--r,.fx--lt,.fx--rt,.fx--lb,.fx--rb,.fcta__spec{display:none}
+  .fcta__in{padding-left:var(--gut)}
+}

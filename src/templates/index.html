@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import arrow, check, cross, btn, head, faq, lead_check, final_cta %}
+{% from "_macros.html" import arrow, check, cross, btn, head, faq, lead_check, final_cta, rule, crop %}
 {% set faqs = [
   {"q": "What does Blackforest Supply do?", "a": "Blackforest Supply is a specialty construction supplier based in Columbus, Ohio. We source hard-to-get building systems for data centers and other mission-critical projects, and we plan supply from pre-construction through closeout so critical materials arrive before the schedule needs them."},
   {"q": "What does Blackforest Supply sell?", "a": "Four groups of building systems: exterior architectural systems such as facades and metal panels, envelope performance components such as air barriers and expansion joints, high-end interior finishes, and adaptive technology interiors such as raised floors and containment. We also provide data center retrofit and expansion support, managed jobsite equipment and prefab or modular systems integration."},
@@ -60,7 +60,8 @@
   "operational-construction-support": '<path d="M6 28V6h16l4 6"/><path d="M6 10h20M14 6v22M3 28h12"/><path d="M26 12v6"/><rect x="23" y="18" width="6" height="4"/>',
   "prefabricated-modular-solutions": '<path d="M16 3l11 6v14l-11 6-11-6V9z"/><path d="M5 9l11 6 11-6M16 15v14"/>'
 } %}
-<section class="cx" id="solutions">
+<section class="cx has-guides" id="solutions">
+  {{ rule('01', 'Building systems') }}
   <div class="wrap">
     <div class="cx__head">
       <div>
@@ -105,7 +106,8 @@
 </section>
 
 {# 2b. SERVICES: expanding panels #}
-<section class="sec svx" id="services">
+<section class="sec svx has-guides" id="services">
+  {{ rule('02', 'Services') }}
   <div class="wrap">
     <div class="split-head">
       <div class="shead"><p class="cx__eb cx__eb--dark"><i></i>Services beyond supply</p><h2 class="h2" data-reveal>Three services that keep<br>the job moving.</h2></div>
@@ -149,7 +151,8 @@
   ("Sequenced releases", "Stock held in Columbus, released on cue.", '<path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/>'),
   ("Day 2 support", "With you through install and closeout.", '<path d="M11 3l7 3v5c0 4.5-3 8-7 9.5C7 19 4 15.5 4 11V6z"/><path d="M8 11.5l2 2 4-4.5"/>')
 ] %}
-<section class="sec sec--grey" id="why">
+<section class="sec sec--grey has-guides" id="why">
+  {{ rule('03', 'Why Blackforest') }}
   <div class="wrap">
     {{ head('A strategic partner, not another supplier.', 'Planning, sourcing and support built around your schedule.', 'Why Blackforest', 'shead--c') }}
     <div class="wb" data-stagger>
@@ -181,7 +184,8 @@
   ("Installation support", "One team for site questions, changes and fast replacements.", "One contact on site", "step-install.webp", '<path d="M5 18a9 9 0 0 1 18 0"/><path d="M3 18h22v3H3zM14 9V6M11 10V7.5M17 10V7.5"/>'),
   ("Closeout", "Warranties, docs and attic stock in one handover, plus Day 2 support.", "Docs and Day 2 support", "steel-frame.webp", '<circle cx="10" cy="17" r="5"/><path d="M13.5 13.5L24 3M20 7l3 3M17 10l2 2"/>')
 ] %}
-<section class="sec sec--black" id="how-we-work">
+<section class="sec sec--black has-guides" id="how-we-work">
+  {{ rule('04', 'Process') }}
   <div class="wrap">
     <div class="split-head">
       <div class="shead">
@@ -212,7 +216,8 @@
 </section>
 
 {# 8. ROLE ROUTER: replaces testimonials with honest, role-specific value #}
-<section class="sec sec--grey">
+<section class="sec sec--grey has-guides" id="roles">
+  {{ rule('05', 'Who we work with') }}
   <div class="wrap">
     <div class="split-head"><div class="shead"><p class="cx__eb cx__eb--dark"><i></i>Who we work with</p><h2 class="h2" data-reveal>What we take off your plate.</h2></div><p class="lede" data-reveal>Pick your role. Each one gets a different kind of help.</p></div>
     <div class="roles" data-tabs>
@@ -241,10 +246,12 @@
 </section>
 
 {# 9. PROJECT PLANNER: step-by-step finder #}
-<section class="sec" id="planner">
+<section class="sec has-guides" id="planner">
+  {{ rule('06', 'Project planner') }}
   <div class="wrap">
     {{ head('Start with the project. Not the catalog.', 'Three quick answers. A live shortlist of the systems and services that fit, ready to send to a specialist.', 'Project planner', 'shead--c') }}
     <div class="fx" data-reveal data-planner>
+      {{ crop() }}
       <div class="fx__bar">
         <span class="fx__id"><i class="fx__live"></i>Project planner</span>
         <ol class="fx__prog" aria-label="Progress">

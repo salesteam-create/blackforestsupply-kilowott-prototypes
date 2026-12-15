@@ -223,6 +223,53 @@ main{padding-top:var(--hdr)}
 .brands span{margin-right:8px}
 .brands b{font-family:var(--f-head);font-weight:500;color:var(--ink-2);letter-spacing:-.01em}
 
+/* Solutions carousel (dark) */
+.cx{background:var(--black);color:#fff;padding:var(--sec) 0;overflow:hidden}
+.cx__head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(40px,5vw,64px)}
+.cx__eb{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);font-weight:500;margin-bottom:20px}
+.cx__eb i{width:10px;height:10px;border-radius:2px;background:var(--gold)}
+.cx .h2 span{color:var(--gold-l)}
+.cx__nav{display:flex;gap:10px;flex:none}
+.cx__btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);transition:background .3s var(--e),color .3s,box-shadow .3s,opacity .3s}
+.cx__btn:hover:not(:disabled){background:var(--gold);color:var(--ink);box-shadow:none}
+.cx__btn:disabled{opacity:.3;cursor:default}
+.cx__view{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.cx__view::-webkit-scrollbar{display:none}
+.cx__view.is-drag{cursor:grabbing;scroll-snap-type:none}
+.cx__view.is-drag .cx__card{pointer-events:none}
+.cx__track{display:flex;gap:24px}
+.cx__item{flex:0 0 clamp(280px,36vw,528px);scroll-snap-align:start}
+.cx__card{position:relative;display:block;padding:16px;border-radius:var(--r);background:#1b1b1b;transition:background .4s var(--e)}
+.cx__card:hover{background:#242424}
+.cx__img{position:relative;display:block;aspect-ratio:1/0.97;border-radius:12px;overflow:hidden;background:#222}
+.cx__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--e)}
+.cx__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%);transition:opacity .5s var(--e)}
+.cx__card:hover .cx__img img{transform:scale(1.05)}
+.cx__kind{position:absolute;left:32px;top:32px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.cx__body{position:absolute;left:48px;right:96px;bottom:44px;display:flex;flex-direction:column;transform:translateY(var(--lift,0));transition:transform .6s var(--e)}
+.cx__t{font-family:var(--f-head);font-weight:500;font-size:clamp(1.35rem,1rem + 1vw,1.875rem);line-height:1.15;letter-spacing:-.02em;text-shadow:0 2px 16px rgba(0,0,0,.25)}
+.cx__d{font-size:var(--fs-sm);line-height:1.5;color:rgba(255,255,255,.82);max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--e),opacity .4s var(--e),margin .6s var(--e)}
+.cx__card:hover .cx__d{max-height:4.5em;opacity:1;margin-top:8px}
+.cx__ico{position:absolute;right:48px;bottom:46px;color:#fff;transition:color .3s,transform .5s var(--e)}
+.cx__card:hover .cx__ico{color:var(--gold-l);transform:rotate(-8deg)}
+.cx__foot{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:40px;flex-wrap:wrap}
+.cx__bar{flex:0 0 200px;height:2px;border-radius:2px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.cx__bar i{position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--gold);transition:transform .3s var(--e),width .3s}
+.brands--dark{margin-top:0;color:rgba(255,255,255,.55)}
+.brands--dark b{color:#fff}
+@media (max-width:640px){
+  .cx__head{flex-direction:column;align-items:flex-start}
+  .cx__item{flex-basis:84vw}
+  .cx__track{gap:14px}
+  .cx__card{padding:10px}
+  .cx__kind{left:22px;top:22px}
+  .cx__body{left:30px;right:64px;bottom:30px}
+  .cx__ico{right:30px;bottom:32px;width:24px;height:24px}
+  .cx__d{max-height:none;opacity:1;margin-top:6px}
+  .cx__bar{flex-basis:100%}
+}
+@media (hover:none){.cx__d{max-height:none;opacity:1;margin-top:6px}}
+
 /* Scroll video */
 .vx{position:relative;height:100vh;height:100svh;overflow:hidden}
 .vx__frame{position:absolute;inset:0;clip-path:inset(16% 20% 16% 20% round 24px);will-change:clip-path}

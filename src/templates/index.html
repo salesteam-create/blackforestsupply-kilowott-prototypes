@@ -49,27 +49,49 @@
   </ul>
 </div>
 
-{# 2. SOLUTIONS: editorial index. Miller: 4 + 3 chunks. #}
-<section class="sec" id="solutions">
+{# 2. SOLUTIONS: dark carousel, 4 groups + 3 services #}
+{% set icons = {
+  "exterior-architectural-systems": '<path d="M4 28V8l12-4 12 4v20"/><path d="M4 28h24M10 12v12M16 10v14M22 12v12"/>',
+  "envelope-performance-components": '<path d="M16 4l11 5v7c0 6.5-4.7 10.8-11 12-6.3-1.2-11-5.5-11-12V9z"/><path d="M11 16l4 4 7-8"/>',
+  "high-end-interior-finishes": '<rect x="5" y="5" width="22" height="22" rx="2"/><path d="M5 12h22M12 12v15M20 12v15"/>',
+  "adaptive-technology-interiors": '<rect x="7" y="7" width="18" height="18" rx="2"/><rect x="12" y="12" width="8" height="8"/><path d="M12 3v4M20 3v4M12 25v4M20 25v4M3 12h4M3 20h4M25 12h4M25 20h4"/>',
+  "data-center-evolution": '<rect x="7" y="4" width="18" height="24" rx="2"/><path d="M7 11h18M7 18h18M11 7.5h2M11 14.5h2M11 21.5h2"/>',
+  "operational-construction-support": '<path d="M6 28V6h16l4 6"/><path d="M6 10h20M14 6v22M3 28h12"/><path d="M26 12v6"/><rect x="23" y="18" width="6" height="4"/>',
+  "prefabricated-modular-solutions": '<path d="M16 3l11 6v14l-11 6-11-6V9z"/><path d="M5 9l11 6 11-6M16 15v14"/>'
+} %}
+<section class="cx" id="solutions">
   <div class="wrap">
-    <div class="split-head">
-      {{ head('Four building system groups. Three services around them.', '', 'What we supply') }}
-      <p class="lede">Choose a group to see what is included, where it is used and how we keep it on schedule.</p>
+    <div class="cx__head">
+      <div>
+        <p class="cx__eb"><i></i>What we supply</p>
+        <h2 class="h2" data-reveal>Four building system groups.<br><span>Three services around them.</span></h2>
+      </div>
+      <div class="cx__nav">
+        <button type="button" class="cx__btn" data-cx-prev aria-label="Previous"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 7H1M6 2L1 7l5 5"/></svg></button>
+        <button type="button" class="cx__btn" data-cx-next aria-label="Next"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>
+      </div>
     </div>
-    <ol class="idx" data-idx>
-      {% for g in groups %}
-      <li class="idx__row" data-reveal>
-        <a href="{{ g.slug }}.html" data-track="index_{{ g.slug }}">
-          <span class="idx__n">{{ g.num }}</span>
-          <span class="idx__name">{{ g.name }}</span>
-          <span class="idx__d">{{ g.short }}</span>
-          <span class="idx__go">{{ arrow() }}</span>
-          <span class="idx__pv" aria-hidden="true"><img src="assets/img/{{ g.image }}" alt="" loading="lazy" width="360" height="240"></span>
-        </a>
-      </li>
-      {% endfor %}
-    </ol>
-    <p class="brands"><span>Manufacturers we supply include</span><b>ATAS International</b><b>Central States</b><b>CENTRIA</b><b>S-5!</b></p>
+    <div class="cx__view" data-cx>
+      <ul class="cx__track" data-cx-track>
+        {% for it in items %}
+        <li class="cx__item">
+          <a class="cx__card" href="{{ it.slug }}.html" data-track="solution_{{ it.slug }}">
+            <span class="cx__img"><img src="assets/img/{{ it.image }}" alt="{{ it.alt }}" loading="lazy" width="640" height="620" draggable="false"></span>
+            <span class="cx__kind">{{ it.num }} &middot; {{ 'Building system' if it.kind == 'group' else 'Service' }}</span>
+            <span class="cx__body">
+              <b class="cx__t">{{ it.name }}</b>
+              <span class="cx__d">{{ it.short }}</span>
+            </span>
+            <svg class="cx__ico" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[it.slug] }}</svg>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="cx__foot">
+      <div class="cx__bar" aria-hidden="true"><i data-cx-bar></i></div>
+      <p class="brands brands--dark"><span>Manufacturers we supply include</span><b>ATAS International</b><b>Central States</b><b>CENTRIA</b><b>S-5!</b></p>
+    </div>
   </div>
 </section>
 
@@ -101,29 +123,6 @@
     <div class="dc__act">
       {{ btn('Talk to a data center specialist', 'contact.html?project_type=Data%20center%2C%20new%20build', 'light', 'dc_specialist') }}
       <a class="tlink tlink--light" href="data-center-evolution.html">Data center retrofit and expansion {{ arrow() }}</a>
-    </div>
-  </div>
-</section>
-
-{# 5. SERVICES #}
-<section class="sec">
-  <div class="wrap">
-    <div class="split-head">
-      {{ head('Services that keep the job moving.', '', 'Beyond materials') }}
-      <p class="lede">Support for the parts of a project that sit between the purchase order and the punch list.</p>
-    </div>
-    <div class="svc" data-stagger>
-      {% for s in services %}
-      <a class="svc__card" href="{{ s.slug }}.html" data-track="svc_{{ s.slug }}">
-        <span class="svc__img"><img src="assets/img/{{ s.image }}" alt="{{ s.alt }}" loading="lazy" width="600" height="420"></span>
-        <span class="svc__body">
-          <span class="svc__n">{{ s.num }}</span>
-          <b class="h4">{{ s.name }}</b>
-          <span class="svc__d">{{ s.short }}</span>
-          <span class="tlink">Learn more {{ arrow() }}</span>
-        </span>
-      </a>
-      {% endfor %}
     </div>
   </div>
 </section>

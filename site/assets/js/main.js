@@ -120,6 +120,29 @@
       }
     }
 
+    /* Solutions carousel */
+    $$('[data-cx]').forEach(function (view) {
+      var sec = view.closest('section'), prev = $('[data-cx-prev]', sec), next = $('[data-cx-next]', sec), bar = $('[data-cx-bar]', sec);
+      var step = function () { var it = $('.cx__item', view); return it ? it.getBoundingClientRect().width + 24 : 400; };
+      var upd = function () {
+        var max = view.scrollWidth - view.clientWidth;
+        prev.disabled = view.scrollLeft < 4; next.disabled = view.scrollLeft > max - 4;
+        if (bar) { var r = view.clientWidth / view.scrollWidth; bar.style.width = (r * 100) + '%'; bar.style.transform = 'translateX(' + (max > 0 ? (view.scrollLeft / max) * ((1 - r) / r) * 100 : 0) + '%)'; }
+      };
+      prev.addEventListener('click', function () { view.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
+      next.addEventListener('click', function () { view.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
+      view.addEventListener('scroll', upd, { passive: true }); w.addEventListener('resize', upd); upd();
+      /* mouse drag */
+      var down = false, sx = 0, sl = 0, moved = 0;
+      view.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = view.scrollLeft; });
+      w.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; moved = Math.abs(dx); if (moved > 5) view.classList.add('is-drag'); view.scrollLeft = sl - dx; });
+      w.addEventListener('pointerup', function () {
+        if (!down) return; down = false;
+        if (view.classList.contains('is-drag')) { view.classList.remove('is-drag'); var i = Math.round(view.scrollLeft / step()); view.scrollTo({ left: i * step(), behavior: 'smooth' }); }
+      });
+      view.addEventListener('click', function (e) { if (moved > 5) { e.preventDefault(); moved = 0; } }, true);
+    });
+
     /* Scroll-zoom video */
     $$('[data-vx]').forEach(function (sec) {
       var vid = $('[data-vx-vid]', sec), frame = $('[data-vx-frame]', sec);

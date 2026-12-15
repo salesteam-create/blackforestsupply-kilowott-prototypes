@@ -127,7 +127,7 @@
       <p class="lede">Data halls run on tight phasing, controlled access and long-lead specified products. We plan the critical path items early and keep them moving, whether it is a new campus or a live facility upgrade.</p>
     </div>
     <div class="dc__grid">
-      <figure class="dc__img" data-reveal><img src="assets/img/bf-datacenter.webp" alt="Data center hall with server racks and containment" loading="lazy" width="800" height="900"></figure>
+      <figure class="dc__img" data-reveal><img src="assets/img/dc-racks.webp" alt="Server racks with network cabling in a data hall" loading="lazy" width="800" height="900"></figure>
       <ul class="dc__list" data-stagger>
         <li><span>01</span><div><b>New builds and campus phases</b><p>Shell and envelope packages released in the order the building closes in.</p></div></li>
         <li><span>02</span><div><b>Day 2 retrofit and expansion</b><p>Rapid-response sourcing for live facilities, with deliveries planned around access windows.</p></div></li>
@@ -175,7 +175,7 @@
   ("Pre-construction", "We review specs, flag long-lead items and suggest alternatives early.", "Spec and long-lead review", "plans.webp", '<rect x="6" y="5" width="16" height="20" rx="2"/><path d="M11 3h6v4h-6zM10 15l3 3 5-6"/>'),
   ("Procurement", "Confirmed lead times, with production slots locked to your schedule.", "Confirmed lead times", "step-submittals.webp", '<path d="M5 22V9l9-5 9 5v13"/><path d="M5 22h18M10 22v-7h8v7M10 12h8"/>'),
   ("Delivery", "Stock held in Columbus and released in install sequence.", "Sequenced releases", "step-delivery.webp", '<path d="M3 8h13v11H3zM16 12h5l3 4v3h-8"/><circle cx="8" cy="21" r="2"/><circle cx="20" cy="21" r="2"/>'),
-  ("Installation support", "One team for site questions, changes and fast replacements.", "One contact on site", "team-onsite.webp", '<path d="M5 18a9 9 0 0 1 18 0"/><path d="M3 18h22v3H3zM14 9V6M11 10V7.5M17 10V7.5"/>'),
+  ("Installation support", "One team for site questions, changes and fast replacements.", "One contact on site", "step-install.webp", '<path d="M5 18a9 9 0 0 1 18 0"/><path d="M3 18h22v3H3zM14 9V6M11 10V7.5M17 10V7.5"/>'),
   ("Closeout", "Warranties, docs and attic stock in one handover, plus Day 2 support.", "Docs and Day 2 support", "steel-frame.webp", '<circle cx="10" cy="17" r="5"/><path d="M13.5 13.5L24 3M20 7l3 3M17 10l2 2"/>')
 ] %}
 <section class="sec" id="how-we-work">
@@ -211,13 +211,13 @@
 {# 8. ROLE ROUTER: replaces testimonials with honest, role-specific value #}
 <section class="sec sec--grey">
   <div class="wrap">
-    {{ head('What we take off your plate.', 'Pick your role. Each one gets a different kind of help.', 'Who we work with', 'shead--c') }}
+    <div class="split-head"><div class="shead"><p class="cx__eb cx__eb--dark"><i></i>Who we work with</p><h2 class="h2" data-reveal>What we take off your plate.</h2></div><p class="lede" data-reveal>Pick your role. Each one gets a different kind of help.</p></div>
     <div class="roles" data-tabs>
       {% set roles = [
         ("General contractor", "Fewer surprises on the critical path.", ["Long-lead items flagged at bid stage", "Lead times confirmed with every quote", "Releases matched to your install sequence", "One contact from submittals to closeout"], "General contractor", "site-crew.webp", "Bid, buy and build on time"),
-        ("Owner or developer", "A supply plan you can hold the schedule to.", ["Early input on specified products and alternatives", "Critical stock held for your project", "Visibility on long-lead risk before it costs you", "Support that continues after turnover"], "Owner or developer", "hero-towers.webp", "Protect the opening date"),
-        ("Data center operator", "Upgrades that do not disrupt live operations.", ["Rapid-response sourcing for Day 2 work", "Deliveries planned around access windows", "Containment, raised floor and envelope repairs", "Repeatable specs across sites and phases"], "Data center operator", "bf-datacenter.webp", "Day 2 work in live halls"),
-        ("Specialty subcontractor", "The right material in the right order.", ["Complete packages with trim, fasteners and accessories", "Sequenced releases so crews never wait", "Fast replacements for damaged material", "Technical help on attachments and details"], "Specialty subcontractor", "ironworker.webp", "Crews that never wait")
+        ("Owner or developer", "A supply plan you can hold the schedule to.", ["Early input on specified products and alternatives", "Critical stock held for your project", "Visibility on long-lead risk before it costs you", "Support that continues after turnover"], "Owner or developer", "role-owner.webp", "Protect the opening date"),
+        ("Data center operator", "Upgrades that do not disrupt live operations.", ["Rapid-response sourcing for Day 2 work", "Deliveries planned around access windows", "Containment, raised floor and envelope repairs", "Repeatable specs across sites and phases"], "Data center operator", "role-dc.webp", "Day 2 work in live halls"),
+        ("Specialty subcontractor", "The right material in the right order.", ["Complete packages with trim, fasteners and accessories", "Sequenced releases so crews never wait", "Fast replacements for damaged material", "Technical help on attachments and details"], "Specialty subcontractor", "role-sub.webp", "Crews that never wait")
       ] %}
       <div class="roles__bar" role="tablist" aria-label="Your role" aria-orientation="vertical">
         {% for r in roles %}<button role="tab" id="rl-t{{ loop.index }}" aria-controls="rl-p{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><span class="roles__n">0{{ loop.index }}</span><span class="roles__tx"><b>{{ r[0] }}</b><small>{{ r[5] }}</small></span><svg class="roles__ar" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>{% endfor %}

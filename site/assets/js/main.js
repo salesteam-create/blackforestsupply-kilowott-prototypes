@@ -107,13 +107,27 @@
       var next = function () {
         var prev = cur; cur = (cur + 1) % slides.length;
         var nv = vids[(cur + 1) % slides.length]; if (nv && nv.preload !== 'auto') { nv.preload = 'auto'; nv.load(); }
-        slides[cur].classList.add('is-on'); playV(cur);
+        slides[cur].classList.add('is-on'); playV(cur); setH(cur);
         if (hasG) {
           gsap.fromTo(slides[cur], { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.inOut' });
           gsap.to(slides[prev], { opacity: 0, duration: 1.6, ease: 'power2.inOut', onComplete: function () { slides[prev].classList.remove('is-on'); if (vids[prev]) vids[prev].pause(); } });
           if (dots[prev]) gsap.to(dots[prev], { scaleY: 0, transformOrigin: 'bottom', duration: 0.6 });
         } else { slides[prev].classList.remove('is-on'); slides[prev].style.opacity = 0; slides[cur].style.opacity = 1; }
         fillDot(cur); schedule();
+      };
+      var hH = $('.h1', hero), hT;
+      var splitH = function (txt) {
+        var n = 0;
+        return txt.split('|').map(function (line) { return line.trim().split(/\s+/).map(function (wd) { return '<span class="split-w" aria-hidden="true"><span style="--i:' + (n++) + '">' + wd + '</span></span>'; }).join(' '); }).join('<br>');
+      };
+      var setH = function (i) {
+        var txt = slides[i].dataset.h; if (!hH || !txt || reduce) return;
+        clearTimeout(hT); hH.classList.add('is-out');
+        hT = setTimeout(function () {
+          hH.classList.remove('is-out', 'is-split');
+          hH.innerHTML = splitH(txt); hH.setAttribute('aria-label', txt.replace('|', ' '));
+          requestAnimationFrame(function () { requestAnimationFrame(function () { hH.classList.add('is-split'); }); });
+        }, 520);
       };
       playV(0);
       if (slides.length > 1 && !reduce) { if (vids[1]) vids[1].preload = 'auto'; fillDot(0); schedule(); }

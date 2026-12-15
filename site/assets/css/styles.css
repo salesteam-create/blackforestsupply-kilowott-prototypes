@@ -736,6 +736,7 @@ main{padding-top:var(--hdr)}
 .split-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .split-w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--e);transition-delay:calc(var(--i) * 40ms)}
 .is-split .split-w>span{transform:none}
+.is-split.is-out .split-w>span{transform:translateY(-105%);transition:transform .45s cubic-bezier(.7,0,.84,0);transition-delay:calc(var(--i) * 25ms)}
 
 /* Responsive */
 @media (max-width:1180px){

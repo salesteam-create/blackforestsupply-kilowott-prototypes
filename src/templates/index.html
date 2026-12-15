@@ -237,40 +237,49 @@
   </div>
 </section>
 
-{# 9. PROJECT PLANNER #}
+{# 9. PROJECT PLANNER: step-by-step finder #}
 <section class="sec" id="planner">
-  <div class="wrap plan" data-planner>
-    <div class="plan__q">
-      {{ head('Not sure where your project fits?', 'Answer three questions. We will point you to the right systems and the right specialist.', 'Project planner') }}
-      <fieldset class="plan__g"><legend>1. Project type</legend>
-        <div class="chips chips--radio">
-          <label class="chip"><input type="radio" name="p_type" value="datacenter" checked><span>Data center</span></label>
-          <label class="chip"><input type="radio" name="p_type" value="commercial"><span>Commercial</span></label>
-          <label class="chip"><input type="radio" name="p_type" value="healthcare"><span>Healthcare</span></label>
-          <label class="chip"><input type="radio" name="p_type" value="industrial"><span>Industrial</span></label>
-        </div></fieldset>
-      <fieldset class="plan__g"><legend>2. Where is the project now?</legend>
-        <div class="chips chips--radio">
-          <label class="chip"><input type="radio" name="p_stage" value="precon" checked><span>Design or pre-con</span></label>
-          <label class="chip"><input type="radio" name="p_stage" value="procure"><span>Bidding</span></label>
-          <label class="chip"><input type="radio" name="p_stage" value="build"><span>Under construction</span></label>
-          <label class="chip"><input type="radio" name="p_stage" value="day2"><span>Operating facility</span></label>
-        </div></fieldset>
-      <fieldset class="plan__g"><legend>3. What do you need?</legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" name="p_need" value="exterior" checked><span>Exterior and facade</span></label>
-          <label class="chip"><input type="checkbox" name="p_need" value="envelope"><span>Envelope and barriers</span></label>
-          <label class="chip"><input type="checkbox" name="p_need" value="interior"><span>Interior finishes</span></label>
-          <label class="chip"><input type="checkbox" name="p_need" value="technology"><span>Tech interiors</span></label>
-          <label class="chip"><input type="checkbox" name="p_need" value="equipment"><span>Jobsite equipment</span></label>
-          <label class="chip"><input type="checkbox" name="p_need" value="prefab"><span>Prefab or modular</span></label>
-        </div></fieldset>
-    </div>
-    <div class="plan__out" aria-live="polite">
-      <p class="plan__k">Recommended for your project</p>
-      <ol class="plan__list" data-plan-list></ol>
-      <a class="btn btn--primary btn--block" href="contact.html" data-plan-cta data-track="planner_quote"><span>Request a quote for these</span>{{ arrow() }}</a>
-      <p class="fnote">Your answers carry into the quote form.</p>
+  <div class="wrap">
+    {{ head('Start with the project. Not the catalog.', 'Three quick answers. A live shortlist of the systems and services that fit, ready to send to a specialist.', 'Project planner', 'shead--c') }}
+    <div class="fx" data-reveal data-planner>
+      <div class="fx__bar">
+        <span class="fx__id"><i class="fx__live"></i>Project planner</span>
+        <ol class="fx__prog" aria-label="Progress">
+          <li><button type="button" data-goto="0" class="is-on">Project type<i></i></button></li>
+          <li><button type="button" data-goto="1">Stage<i></i></button></li>
+          <li><button type="button" data-goto="2">Needs<i></i></button></li>
+        </ol>
+      </div>
+      <div class="fx__body">
+        <form class="fx__q" onsubmit="return false">
+          {% set qs = [
+            ('What are you building?', 'Pick one', 'radio', 'p_type', [('datacenter','Data center'),('commercial','Commercial or office'),('healthcare','Healthcare or institutional'),('industrial','Industrial or warehouse')]),
+            ('Where is the project now?', 'Pick one', 'radio', 'p_stage', [('precon','Design or pre-con'),('procure','Bidding'),('build','Under construction'),('day2','Operating facility')]),
+            ('What do you need?', 'Pick any that apply', 'checkbox', 'p_need', [('exterior','Exterior and facade'),('envelope','Envelope and barriers'),('interior','Interior finishes'),('technology','Tech interiors'),('equipment','Jobsite equipment'),('prefab','Prefab or modular')])
+          ] %}
+          {% for lg, hint, t, n, opts in qs %}
+          <fieldset class="fx__s{% if loop.first %} is-on{% endif %}" data-s="{{ loop.index0 }}">
+            <legend><span class="fx__k">Step 0{{ loop.index }} of 03</span>{{ lg }}</legend>
+            <p class="fx__hint">{{ hint }}</p>
+            <div class="fx__opts">
+              {% for v, l in opts %}<label class="fx__o"><input type="{{ t }}" name="{{ n }}" value="{{ v }}"><span>{{ l }}</span></label>{% endfor %}
+            </div>
+          </fieldset>
+          {% endfor %}
+          <div class="fx__nav">
+            <button type="button" class="fx__back" data-fprev>Back</button>
+            <button type="button" class="btn btn--primary" data-fnext><span data-fnl>Next</span>{{ arrow() }}</button>
+          </div>
+        </form>
+        <aside class="fx__out" aria-live="polite">
+          <div class="fx__outhead"><b>Live match</b><span data-fcount>0 matches</span></div>
+          <div class="fx__list" data-plan-list></div>
+          <div class="fx__actions">
+            <a class="btn btn--primary" href="contact.html" data-plan-cta data-track="planner_quote"><span>Send shortlist for a quote</span>{{ arrow() }}</a>
+            <a class="fx__link" href="contact.html#book">Talk to a specialist</a>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 </section>

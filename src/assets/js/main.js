@@ -208,39 +208,63 @@
       });
     });
 
-    /* Project planner */
+    /* Project planner: step-by-step finder with live match */
     var pl = $('[data-planner]');
     if (pl && w.BF_PLANNER) {
-      var list = $('[data-plan-list]', pl), cta = $('[data-plan-cta]', pl);
+      var list = $('[data-plan-list]', pl), cta = $('[data-plan-cta]', pl), cnt = $('[data-fcount]', pl);
+      var steps = $$('.fx__s', pl), prog = $$('[data-goto]', pl), out = $('.fx__out', pl);
+      var prev = $('[data-fprev]', pl), next = $('[data-fnext]', pl), nextL = $('[data-fnl]', pl);
       var stageLabel = { precon: 'Design or pre-construction', procure: 'Bidding or procurement', build: 'Under construction', day2: 'Operating facility (Day 2)' };
       var typeLabel = { datacenter: 'Data center, new build', commercial: 'Commercial or office', healthcare: 'Healthcare or institutional', industrial: 'Industrial or warehouse' };
+      var idle = '<div class="fx__idle"><span class="fx__radar" aria-hidden="true"><i></i><i></i><i></i></span><p>Answer the questions to see your matches.</p></div>';
+      var cur = 0;
+      var answered = function (i) { return !!$('input:checked', steps[i]); };
+      var show = function (i) {
+        cur = Math.max(0, Math.min(steps.length - 1, i));
+        steps.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
+        prog.forEach(function (b, k) { b.classList.toggle('is-on', k === cur); b.classList.toggle('is-done', k !== cur && answered(k)); });
+        prev.disabled = cur === 0;
+        nextL.textContent = cur === steps.length - 1 ? 'See my matches' : 'Next';
+      };
+      prog.forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.goto); }); });
+      prev.addEventListener('click', function () { show(cur - 1); });
+      next.addEventListener('click', function () {
+        if (cur < steps.length - 1) { show(cur + 1); return; }
+        out.classList.remove('is-ping'); void out.offsetWidth; out.classList.add('is-ping');
+        if (w.innerWidth < 992) out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
       var run = function () {
         var type = ($('input[name="p_type"]:checked', pl) || {}).value;
         var stage = ($('input[name="p_stage"]:checked', pl) || {}).value;
         var needs = $$('input[name="p_need"]:checked', pl).map(function (i) { return i.value; });
+        prog.forEach(function (b, k) { b.classList.toggle('is-done', k !== cur && answered(k)); });
+        var q = new URLSearchParams();
+        if (!type && !stage && !needs.length) {
+          list.innerHTML = idle; cnt.textContent = '0 matches'; cta.href = 'contact.html'; return;
+        }
         var res = Object.keys(w.BF_PLANNER).map(function (k) {
           var r = w.BF_PLANNER[k], s = 0;
           needs.forEach(function (n) { if (r.need.indexOf(n) > -1) s += 3; });
-          if (r.type.indexOf(type) > -1) s += 1;
-          if (r.stage.indexOf(stage) > -1) s += 1;
+          if (type && r.type.indexOf(type) > -1) s += 1;
+          if (stage && r.stage.indexOf(stage) > -1) s += 1;
           if (type === 'datacenter' && stage === 'day2' && k === 'data-center-evolution') s += 3;
           return { k: k, r: r, s: s };
-        }).filter(function (x) { return x.s >= 4; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
-        if (!res.length) {
-          list.innerHTML = '<li class="plan__empty">Choose at least one need to see recommendations.</li>';
-        } else {
-          list.innerHTML = res.map(function (x, i) {
-            return '<li><a href="' + x.k + '.html" style="animation-delay:' + (i * 60) + 'ms"><img src="assets/img/' + x.r.image + '" alt="" width="56" height="56"><span><b>' + x.r.name + '</b><small>' + (x.r.kind === 'group' ? 'Building system' : 'Service') + '</small></span><svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>';
-          }).join('');
-        }
-        var q = new URLSearchParams();
+        }).filter(function (x) { return needs.length ? x.s >= 4 : x.s >= 2; })
+          .sort(function (a, b) { return b.s - a.s; }).slice(0, 4);
+        cnt.textContent = res.length + (res.length === 1 ? ' match' : ' matches');
+        list.innerHTML = res.length ? res.map(function (x, i) {
+          return '<a class="fx__tile" href="' + x.k + '.html" style="animation-delay:' + (i * 60) + 'ms"><span class="fx__timg"><img src="assets/img/' + x.r.image + '" alt="" loading="lazy"></span><span class="fx__tk">' + (x.r.kind === 'group' ? 'Building system' : 'Service') + '</span><span class="fx__tname">' + x.r.name + '</span></a>';
+        }).join('') : '<p class="fx__none">No direct match yet. Talk to a specialist and we will point you to the right system.</p>';
         res.forEach(function (x) { q.append('scope', x.r.name); });
         if (typeLabel[type]) q.set('project_type', typeLabel[type]);
         if (stageLabel[stage]) q.set('stage', stageLabel[stage]);
         cta.href = 'contact.html?' + q.toString();
       };
-      pl.addEventListener('change', function () { run(); track('planner_change', {}); });
-      run();
+      pl.addEventListener('change', function (e) {
+        run(); track('planner_change', {});
+        if (e.target.type === 'radio' && cur < 2 && e.target.closest('.fx__s') === steps[cur]) setTimeout(function () { show(cur + 1); }, 380);
+      });
+      show(0); run();
     }
 
     /* Lead attribution */

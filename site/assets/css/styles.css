@@ -931,3 +931,20 @@ html:not(.js) .fx__s+.fx__s{margin-top:40px}
 .wb__card p{font-size:.875rem;color:var(--ink-2);margin-top:6px;line-height:1.45}
 @media (max-width:991px){.wb{grid-template-columns:repeat(2,minmax(0,1fr))}.wb__hero{grid-column:1/-1;grid-row:auto;min-height:380px}}
 @media (max-width:520px){.wb{gap:10px;grid-auto-rows:auto}.wb__hero{min-height:340px}.wb__card{padding:18px 16px;gap:20px}.wb__h{font-size:1rem}.wb__cap{left:12px;right:12px;bottom:12px;padding:14px 16px}}
+
+/* Heading rhythm: one scale for eyebrow, title and description everywhere */
+:root{--eb-gap:16px;--lede-gap:20px}
+.h1{line-height:1.05}
+.h1--md{line-height:1.08}
+.h2{line-height:1.1}
+.h3{line-height:1.2}
+.lede{line-height:1.6}
+.eyebrow,.hero__pill,.lcheck__pill,.mega__h,.mega__fl,.mnav__h,.uses__h,.fx__k,.roles__img figcaption span,.svx__k,.ftr__h{font-family:var(--f-body);letter-spacing:0;font-weight:500}
+.eyebrow{display:flex;width:fit-content;font-size:.8125rem;line-height:1.4;margin-bottom:var(--eb-gap)}
+.shead--c .eyebrow{margin-left:auto;margin-right:auto}
+.hero__pill{font-size:.8125rem;line-height:1.4;margin-bottom:var(--eb-gap)}
+.cx__eb{line-height:1.4;margin-bottom:var(--eb-gap)}
+.lcheck__pill{display:flex;width:fit-content;font-size:.8125rem;line-height:1.4;margin-bottom:20px}
+.shead .lede,.solo .lede,.h1+.lede,.h2+.lede,.h1+.lede--lg{margin-top:var(--lede-gap)}
+.split-head{align-items:end}
+.nw{white-space:nowrap}

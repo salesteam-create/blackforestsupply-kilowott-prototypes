@@ -182,8 +182,8 @@ main{padding-top:var(--hdr)}
 .hero__slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;filter:grayscale(.3) brightness(1.04) contrast(.96)}
 .hero__slide.is-on{opacity:1}
 .hero__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 34%,rgba(255,255,255,.45) 64%,rgba(255,255,255,.1) 100%),linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 22%)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:20vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,#fff 100%)}
+.hero__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.7) 28%,rgba(255,255,255,.25) 48%,rgba(255,255,255,0) 62%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:9vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 100%)}
 .hero__grid{display:block;width:100%}
 .hero__copy{max-width:760px}
 .hero__copy .h1{margin-bottom:24px}
@@ -712,7 +712,7 @@ main{padding-top:var(--hdr)}
   :root{--fs-body:.9688rem;--fs-lede:1rem;--r:16px}
   .hdr__tel{display:none}
   .hero__act .btn{flex:1 1 100%}
-    .hero__shade{background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.9) 45%,rgba(255,255,255,.96) 100%)}
+    .hero__shade{background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.72) 50%,rgba(255,255,255,.88) 100%)}
   .hero{padding-top:64px}
   .facts{grid-template-columns:1fr}
   .facts li,.facts li+li{padding:16px 0 0;border-left:0;margin-top:16px}

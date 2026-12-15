@@ -402,11 +402,10 @@ main{padding-top:var(--hdr)}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .step{display:flex;flex-direction:column;gap:20px}
 .step__rail{display:flex;align-items:center;gap:12px}
-.step__n{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--f-head);font-weight:500;font-size:1.0625rem;letter-spacing:-.01em;transition:background .5s var(--e),color .5s var(--e),transform .5s var(--e)}
+.step__n{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--grey);color:var(--ink-2);font-family:var(--f-head);font-weight:500;font-size:1.0625rem;letter-spacing:-.01em;transition:background .5s var(--e),color .5s var(--e),transform .5s var(--e)}
 .step__line{position:relative;flex:1;height:3px;border-radius:3px;background:var(--grey-2);overflow:hidden}
 .step__line i{position:absolute;inset:0;border-radius:inherit;background:var(--ink);transform:scaleX(var(--fill,1));transform-origin:left}
-.step.is-on .step__n{background:var(--gold);color:var(--ink)}
-.step.is-on .step__line i{background:var(--gold)}
+.step.is-on .step__n{background:var(--ink);color:#fff}
 .step__card{display:flex;flex-direction:column;flex:1;background:var(--grey);border-radius:var(--r);padding:10px;transition:transform .5s var(--e),box-shadow .5s var(--e),background .4s}
 .step__img{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--grey-2)}
 .step__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--e)}

@@ -122,30 +122,33 @@
   </div>
 </section>
 
-{# 6. PARTNER VS SUPPLIER #}
-<section class="sec sec--grey">
+{# 6. WHY BLACKFOREST: bento grid #}
+{% set why = [
+  ("Long-lead review", "Spec risk flagged before you buy.", '<path d="M4 3h9l4 4v14H4z"/><path d="M13 3v4h4M8 12h6M8 16h4"/>'),
+  ("Confirmed lead times", "Dates and alternatives come with the quote.", '<circle cx="11" cy="12" r="8"/><path d="M11 7.5V12l3 2"/>'),
+  ("Sequenced releases", "Stock held in Columbus, released on cue.", '<path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/>'),
+  ("Day 2 support", "With you through install and closeout.", '<path d="M11 3l7 3v5c0 4.5-3 8-7 9.5C7 19 4 15.5 4 11V6z"/><path d="M8 11.5l2 2 4-4.5"/>')
+] %}
+<section class="sec sec--grey" id="why">
   <div class="wrap">
-    {{ head('A strategic partner, not another supplier.', 'The difference shows up in the weeks before the order and the weeks after it.', 'Why Blackforest', 'shead--c') }}
-    <div class="cmp" data-stagger>
-      <div class="cmp__card">
-        <p class="cmp__t">A typical supplier</p>
-        <ul>
-          <li>{{ cross() }}Quotes the line items you send</li>
-          <li>{{ cross() }}Lead times confirmed after the PO</li>
-          <li>{{ cross() }}Ships when the factory ships</li>
-          <li>{{ cross() }}Hands off at delivery</li>
-        </ul>
-      </div>
-      <div class="cmp__card cmp__card--us">
-        <p class="cmp__t">Blackforest Supply</p>
-        <ul>
-          <li>{{ check() }}Reviews the spec for long-lead risk before you buy</li>
-          <li>{{ check() }}Lead times and alternatives confirmed with the quote</li>
-          <li>{{ check() }}Critical stock held and released in install sequence</li>
-          <li>{{ check() }}Involved through installation support and closeout</li>
-        </ul>
-        {{ btn('Request a quote', 'contact.html', 'primary btn--sm', 'cmp_quote') }}
-      </div>
+    {{ head('A strategic partner, not another supplier.', 'Planning, sourcing and support built around your schedule.', 'Why Blackforest', 'shead--c') }}
+    <div class="wb" data-stagger>
+      <figure class="wb__hero">
+        <img src="assets/img/hero-crane.webp" alt="Tower cranes over a building under construction at sunset" loading="lazy" width="1467" height="2200">
+        <figcaption class="wb__cap">
+          <h3 class="wb__h">Critical packages, on schedule</h3>
+          <p>Supply planned around the install sequence, not the purchase order.</p>
+        </figcaption>
+      </figure>
+      {% for w in why %}
+      <article class="wb__card">
+        <span class="wb__ico"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ w[2] }}</svg></span>
+        <div>
+          <h3 class="wb__h">{{ w[0] }}</h3>
+          <p>{{ w[1] }}</p>
+        </div>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>

@@ -10,25 +10,34 @@
 ] %}
 {% block main %}
 
-{# 1. HERO: white, one message, two actions. Serial position: CTA first. #}
+{# 1. HERO: full video, text anchored bottom-left, video reel bottom-right #}
 <section class="hero" data-hero>
   <div class="hero__media" aria-hidden="true">
-    <div class="hero__slide is-on" data-dur="10" style="background-image:url('assets/img/hero-canyon-poster.webp')" data-h="Critical materials.|On site, on schedule."><video class="hero__vid" src="assets/video/hero-canyon.mp4" poster="assets/img/hero-canyon-poster.webp" muted playsinline loop preload="auto"></video></div>
-    <div class="hero__slide" data-dur="11" style="background-image:url('assets/img/hero-kitchen-poster.webp')" data-h="Premium interiors.|Finished to spec."><video class="hero__vid" src="assets/video/hero-kitchen.mp4" poster="assets/img/hero-kitchen-poster.webp" muted playsinline loop preload="metadata"></video></div>
-    <div class="hero__slide" data-dur="12" style="background-image:url('assets/img/hero-pod-poster.webp')" data-h="Built offsite.|Ready to install."><video class="hero__vid" src="assets/video/hero-pod.mp4" poster="assets/img/hero-pod-poster.webp" muted playsinline loop preload="metadata"></video></div>
+    <div class="hero__slide is-on" data-dur="10" style="background-image:url('assets/img/hero-canyon-poster.webp')" data-l="Exterior systems" data-h="Critical materials.|On site, on schedule."><video class="hero__vid" src="assets/video/hero-canyon.mp4" poster="assets/img/hero-canyon-poster.webp" muted playsinline loop preload="auto"></video></div>
+    <div class="hero__slide" data-dur="11" style="background-image:url('assets/img/hero-kitchen-poster.webp')" data-l="Interior finishes" data-h="Premium interiors.|Finished to spec."><video class="hero__vid" src="assets/video/hero-kitchen.mp4" poster="assets/img/hero-kitchen-poster.webp" muted playsinline loop preload="metadata"></video></div>
+    <div class="hero__slide" data-dur="12" style="background-image:url('assets/img/hero-pod-poster.webp')" data-l="Prefab and modular" data-h="Built offsite.|Ready to install."><video class="hero__vid" src="assets/video/hero-pod.mp4" poster="assets/img/hero-pod-poster.webp" muted playsinline loop preload="metadata"></video></div>
     <div class="hero__shade"></div>
   </div>
-  <div class="hero__dots" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow"><span class="dot"></span>Specialty supply for data centers and mission-critical builds</p>
+      <p class="hero__pill"><span class="dot"></span>Specialty supply for data centers and mission-critical builds</p>
       <h1 class="h1" data-split>Critical materials.<br>On site, on schedule.</h1>
-      <p class="lede lede--lg">Blackforest Supply plans, sources and delivers specialized building systems, plus managed jobsite equipment, data center retrofits and prefab assemblies, for contractors and owners who cannot afford a late package.</p>
       <div class="hero__act">
-        {{ btn('Request a quote', 'contact.html', 'primary', 'hero_quote') }}
-        <a class="btn btn--line btn--glass" href="#lead-time-check" data-track="hero_leadcheck"><span>Get a free lead-time check</span></a>
+        {{ btn('Request a quote', 'contact.html', 'light', 'hero_quote') }}
+        <a class="btn btn--glass" href="#lead-time-check" data-track="hero_leadcheck"><span>Get a free lead-time check</span></a>
       </div>
-      <p class="micro">{{ check() }} Reply within one business day</p>
+      <p class="hero__micro">{{ check() }} Reply within one business day</p>
+    </div>
+    <div class="hero__side">
+      <p class="hero__lede">We plan, source and deliver specialized building systems, plus managed jobsite equipment, data center retrofits and prefab assemblies, for teams who cannot afford a late package.</p>
+      <div class="hero__reel">
+        <div class="hero__thumbs" role="group" aria-label="Hero videos">
+          {% for img, lbl in [('hero-canyon-poster.webp','Exterior systems'),('hero-kitchen-poster.webp','Interior finishes'),('hero-pod-poster.webp','Prefab and modular')] %}
+          <button type="button" class="hero__th{% if loop.first %} is-on{% endif %}" data-hero-go="{{ loop.index0 }}" aria-label="Show video {{ loop.index }}: {{ lbl }}"><img src="assets/img/{{ img }}" alt="" width="160" height="90"><i></i></button>
+          {% endfor %}
+        </div>
+        <div class="hero__now"><span>Now showing</span><b data-hero-lbl>Exterior systems</b><em data-hero-n>01 / 03</em></div>
+      </div>
     </div>
   </div>
 </section>

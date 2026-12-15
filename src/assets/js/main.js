@@ -250,7 +250,7 @@
       var fxShow = function (i) {
         fxCur = Math.max(0, Math.min(fxSteps.length - 1, i));
         fxSteps.forEach(function (s, k) { s.classList.toggle('is-on', k === fxCur); });
-        fxProg.forEach(function (b, k) { b.classList.toggle('is-on', k === fxCur); b.classList.toggle('is-done', k !== fxCur && fxAns(k)); });
+        fxProg.forEach(function (b, k) { b.classList.toggle('is-on', k === fxCur); b.classList.toggle('is-done', !!fxAns(k)); });
         fxPrev.disabled = fxCur === 0;
         fxNextL.textContent = fxCur === fxSteps.length - 1 ? 'See my matches' : 'Next';
       };
@@ -265,7 +265,7 @@
         var type = ($('input[name="p_type"]:checked', pl) || {}).value;
         var stage = ($('input[name="p_stage"]:checked', pl) || {}).value;
         var needs = $$('input[name="p_need"]:checked', pl).map(function (i) { return i.value; });
-        fxProg.forEach(function (b, k) { b.classList.toggle('is-done', k !== fxCur && fxAns(k)); });
+        fxProg.forEach(function (b, k) { b.classList.toggle('is-done', !!fxAns(k)); });
         var q = new URLSearchParams();
         if (!type && !stage && !needs.length) {
           fxList.innerHTML = fxIdle; fxCnt.textContent = '0 matches'; fxCta.href = 'contact.html'; return;

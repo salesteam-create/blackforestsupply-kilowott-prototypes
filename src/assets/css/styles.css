@@ -787,6 +787,7 @@ main{padding-top:var(--hdr)}
 .fx__prog button.is-on i::after{--p:.5}
 .fx__prog button.is-done{color:rgba(255,255,255,.78)}
 .fx__prog button.is-done i::after{--p:1;background:var(--gold-l)}
+.fx__prog button.is-on.is-done{color:#fff}
 .fx__body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;min-height:540px}
 .fx__q,.fx__out{background:var(--grey);border:1px solid #efefed;border-radius:22px}
 .fx__q{padding:40px 40px 32px;display:flex;flex-direction:column;min-width:0}

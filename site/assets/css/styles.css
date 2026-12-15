@@ -908,3 +908,20 @@ html:not(.js) .fx__s+.fx__s{margin-top:40px}
   .hero__lede{display:none}
   .hero__shade{background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,.35) 50%,rgba(0,0,0,.72) 100%)}
 }
+
+/* How we work: black background */
+.sec--black{background:var(--black);color:#fff}
+.sec--black .cx__eb{color:#fff}
+.sec--black .h2{color:#fff}
+.sec--black .lede{color:rgba(255,255,255,.7)}
+.sec--black .step__n{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}
+.sec--black .step.is-on .step__n{background:#fff;color:var(--ink)}
+.sec--black .step__line{background:rgba(255,255,255,.12)}
+.sec--black .step__line i{background:#fff}
+.sec--black .step__card{background:#1b1b1b}
+.sec--black .step__img{background:#222}
+.sec--black .step__body h3,.sec--black .step__body b{color:#fff}
+.sec--black .step__body p{color:rgba(255,255,255,.66)}
+.sec--black .step__out{color:#fff!important}
+.sec--black .step__out svg{color:var(--gold-l)}
+.sec--black .step:hover .step__card{background:#222;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 28px 50px -30px rgba(0,0,0,.8)}

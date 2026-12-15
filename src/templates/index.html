@@ -112,7 +112,9 @@
 <section class="vx" data-vx>
   <div class="vx__frame" data-vx-frame>
     <video data-vx-vid muted loop playsinline preload="none" poster="assets/img/pavilion-poster.webp" aria-hidden="true"><source src="assets/video/pavilion.mp4" type="video/mp4"></video>
-    <div class="vx__cap wrap"><p>Supply planned around the install sequence, not the purchase order.</p></div>
+    <span class="vx__shade" aria-hidden="true"></span>
+    {%- set cap = 'Supply planned around the install sequence,|not the purchase order.' -%}
+    <div class="vx__cap wrap"><p aria-label="{{ cap|replace('|',' ') }}">{% for line in cap.split('|') %}<span class="vx__l" aria-hidden="true">{% for wd in line.split() %}<span class="vx__w"><span>{{ wd }}</span></span> {% endfor %}</span>{% endfor %}</p></div>
   </div>
 </section>
 
@@ -211,22 +213,26 @@
   <div class="wrap">
     {{ head('What we take off your plate.', 'Pick your role. Each one gets a different kind of help.', 'Who we work with', 'shead--c') }}
     <div class="roles" data-tabs>
-      <div class="roles__bar" role="tablist" aria-label="Your role">
-        {% set roles = [
-          ("General contractor", "Fewer surprises on the critical path.", ["Long-lead items flagged at bid stage", "Lead times confirmed with every quote", "Releases matched to your install sequence", "One contact from submittals to closeout"], "General contractor"),
-          ("Owner or developer", "A supply plan you can hold the schedule to.", ["Early input on specified products and alternatives", "Critical stock held for your project", "Visibility on long-lead risk before it costs you", "Support that continues after turnover"], "Owner or developer"),
-          ("Data center operator", "Upgrades that do not disrupt live operations.", ["Rapid-response sourcing for Day 2 work", "Deliveries planned around access windows", "Containment, raised floor and envelope repairs", "Repeatable specs across sites and phases"], "Data center operator"),
-          ("Specialty subcontractor", "The right material in the right order.", ["Complete packages with trim, fasteners and accessories", "Sequenced releases so crews never wait", "Fast replacements for damaged material", "Technical help on attachments and details"], "Specialty subcontractor")
-        ] %}
-        {% for r in roles %}<button role="tab" id="rl-t{{ loop.index }}" aria-controls="rl-p{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ r[0] }}</button>{% endfor %}
+      {% set roles = [
+        ("General contractor", "Fewer surprises on the critical path.", ["Long-lead items flagged at bid stage", "Lead times confirmed with every quote", "Releases matched to your install sequence", "One contact from submittals to closeout"], "General contractor", "site-crew.webp", "Bid, buy and build on time"),
+        ("Owner or developer", "A supply plan you can hold the schedule to.", ["Early input on specified products and alternatives", "Critical stock held for your project", "Visibility on long-lead risk before it costs you", "Support that continues after turnover"], "Owner or developer", "hero-towers.webp", "Protect the opening date"),
+        ("Data center operator", "Upgrades that do not disrupt live operations.", ["Rapid-response sourcing for Day 2 work", "Deliveries planned around access windows", "Containment, raised floor and envelope repairs", "Repeatable specs across sites and phases"], "Data center operator", "bf-datacenter.webp", "Day 2 work in live halls"),
+        ("Specialty subcontractor", "The right material in the right order.", ["Complete packages with trim, fasteners and accessories", "Sequenced releases so crews never wait", "Fast replacements for damaged material", "Technical help on attachments and details"], "Specialty subcontractor", "ironworker.webp", "Crews that never wait")
+      ] %}
+      <div class="roles__bar" role="tablist" aria-label="Your role" aria-orientation="vertical">
+        {% for r in roles %}<button role="tab" id="rl-t{{ loop.index }}" aria-controls="rl-p{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><span class="roles__n">0{{ loop.index }}</span><span class="roles__tx"><b>{{ r[0] }}</b><small>{{ r[5] }}</small></span><svg class="roles__ar" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>{% endfor %}
       </div>
+      <div class="roles__panels">
       {% for r in roles %}
       <div class="roles__panel{% if loop.first %} is-on{% endif %}" role="tabpanel" id="rl-p{{ loop.index }}" aria-labelledby="rl-t{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
-        <h3 class="h3">{{ r[1] }}</h3>
-        <ul class="ticks">{% for x in r[2] %}<li>{{ check() }}{{ x }}</li>{% endfor %}</ul>
-        {{ btn('Request a quote', 'contact.html?role=' ~ r[3]|urlencode, 'primary btn--sm', 'role_quote') }}
+        <figure class="roles__img"><img src="assets/img/{{ r[4] }}" alt="" loading="lazy" width="1200" height="700"><figcaption><span>For the {{ r[0]|lower }}</span><h3 class="h3">{{ r[1] }}</h3></figcaption></figure>
+        <div class="roles__body">
+          <ul class="ticks">{% for x in r[2] %}<li>{{ check() }}{{ x }}</li>{% endfor %}</ul>
+          {{ btn('Request a quote', 'contact.html?role=' ~ r[3]|urlencode, 'primary btn--sm', 'role_quote') }}
+        </div>
       </div>
       {% endfor %}
+      </div>
     </div>
   </div>
 </section>

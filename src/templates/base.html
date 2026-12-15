@@ -41,18 +41,19 @@
           <div class="wrap mega__in">
             <div class="mega__col">
               <p class="mega__h">Building systems</p>
-              {% for g in groups %}<a class="mega__a" href="{{ g.slug }}.html"><span class="mega__n">{{ g.num }}</span><span><b>{{ g.name }}</b><small>{{ g.nav }}</small></span></a>{% endfor %}
+              {% for g in groups %}<a class="mega__a" href="{{ g.slug }}.html" data-feat="{{ g.slug }}"><span class="mega__n">{{ g.num }}</span><span><b>{{ g.name }}</b><small>{{ g.nav }}</small></span></a>{% endfor %}
             </div>
             <div class="mega__col">
               <p class="mega__h">Services</p>
-              {% for s in services %}<a class="mega__a" href="{{ s.slug }}.html"><span class="mega__n">{{ s.num }}</span><span><b>{{ s.name }}</b><small>{{ s.nav }}</small></span></a>{% endfor %}
+              {% for s in services %}<a class="mega__a" href="{{ s.slug }}.html" data-feat="{{ s.slug }}"><span class="mega__n">{{ s.num }}</span><span><b>{{ s.name }}</b><small>{{ s.nav }}</small></span></a>{% endfor %}
             </div>
-            <a class="mega__feat" href="data-center-evolution.html">
-              <span class="mega__img"><img src="assets/img/bf-datacenter.webp" alt="" loading="lazy" width="400" height="260"></span>
-              <span class="mega__fl">Data centers</span>
-              <b>New builds, Day 2 retrofit and expansion</b>
-              <span class="tlink">See data center support {{ arrow() }}</span>
+            <a class="mega__feat" href="data-center-evolution.html" data-feat-card>
+              <span class="mega__img"><img class="is-on" data-feat-img="default" src="assets/img/bf-datacenter.webp" alt="" loading="lazy" width="400" height="260">{% for it in items %}<img data-feat-img="{{ it.slug }}" src="assets/img/{{ it.image }}" alt="" loading="lazy" width="400" height="260">{% endfor %}</span>
+              <span class="mega__fl" data-feat-k>Data centers</span>
+              <b data-feat-t>New builds, Day 2 retrofit and expansion</b>
+              <span class="tlink"><span data-feat-l>See data center support</span> {{ arrow() }}</span>
             </a>
+            <script type="application/json" id="mega-feat">{"default":{"href":"data-center-evolution.html","k":"Data centers","t":"New builds, Day 2 retrofit and expansion","l":"See data center support"}{% for it in items %},"{{ it.slug }}":{"href":"{{ it.slug }}.html","k":"{{ 'Building system' if it.kind == 'group' else 'Service' }}","t":{{ it.short|tojson }},"l":"Explore {{ it.nav|lower }}"}{% endfor %}}</script>
           </div>
         </div>
       </div>

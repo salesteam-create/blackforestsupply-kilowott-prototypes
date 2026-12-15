@@ -187,7 +187,7 @@
       if (!hasG || reduce) { $$('.vx__w>span', sec).forEach(function (s) { s.style.transform = 'none'; }); var sh = $('.vx__shade', sec); if (sh) sh.style.opacity = 1; return; }
       var mm = gsap.matchMedia();
       mm.add({ phone: '(max-width: 640px)', tab: '(min-width: 641px) and (max-width: 1024px)', desk: '(min-width: 1025px)' }, function (c) {
-        var from = c.conditions.phone ? 'inset(22% 6% 22% 6% round 18px)' : c.conditions.tab ? 'inset(10% 8% 10% 8% round 20px)' : 'inset(16% 20% 16% 20% round 24px)';
+        var from = c.conditions.phone ? 'inset(22% 6% 22% 6% round 0px)' : c.conditions.tab ? 'inset(10% 8% 10% 8% round 0px)' : 'inset(16% 20% 16% 20% round 0px)';
         var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=110%', scrub: true, pin: true, anticipatePin: 1 } });
         tl.fromTo(frame, { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none' }, 0)
           .fromTo(vid, { scale: 1.18 }, { scale: 1, ease: 'none' }, 0)

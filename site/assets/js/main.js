@@ -411,14 +411,8 @@
       });
     });
 
-    /* Footer: back to top and wordmark */
+    /* Footer: back to top */
     $$('[data-totop]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); if (lenis) lenis.scrollTo(0, { duration: 1.4 }); else w.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); });
-    var giant = $('[data-giant]');
-    if (giant && hasG && !reduce) {
-      var letters = $$('span', giant);
-      gsap.set(letters, { yPercent: 100, opacity: 0 });
-      ScrollTrigger.create({ trigger: giant, start: 'top bottom', once: true, onEnter: function () { gsap.to(letters, { yPercent: 0, opacity: 1, duration: 1.4, ease: 'expo.out', stagger: 0.04 }); } });
-    }
 
     /* Final CTA photo drift */
     if (hasG && !reduce) {

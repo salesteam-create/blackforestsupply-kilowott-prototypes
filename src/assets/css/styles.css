@@ -674,8 +674,6 @@ main{padding-top:var(--hdr)}
 .ftr__totop svg{transition:transform .4s var(--e)}
 .ftr__totop:hover svg{transform:translateY(-3px)}
 .ftr__legal{margin-top:24px;font-size:.78rem;line-height:1.7;color:rgba(255,255,255,.42);max-width:920px}
-.ftr__giant{font-family:var(--f-head);font-size:clamp(44px,11.2vw,196px);font-weight:500;letter-spacing:-.06em;line-height:.78;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.2);white-space:nowrap;margin-top:64px;user-select:none;text-align:center}
-.ftr__giant span{display:inline-block}
 @media (max-width:1024px){
   .ftr__grid{grid-template-columns:1fr 1fr 1fr;gap:48px 32px}
   .ftr__brand{grid-column:1/-1}
@@ -688,7 +686,6 @@ main{padding-top:var(--hdr)}
   .ftr__grid>.ftr__col:last-child{grid-column:1/-1}
   .ftr ul{gap:12px;font-size:.90625rem}
   .ftr__links{flex-wrap:wrap;gap:20px}
-  .ftr__giant{font-size:12.9vw;letter-spacing:-.05em;line-height:.82;margin-top:48px;-webkit-text-stroke-color:rgba(255,255,255,.28)}
 }
 
 /* Mobile sticky bar */

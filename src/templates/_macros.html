@@ -76,30 +76,22 @@
 </div>
 {%- endmacro -%}
 
-{#- Industrial section rule: full-bleed hairline, + marks at the content edges, index and label. -#}
-{%- macro rule(n, label) -%}
-<div class="rule" aria-hidden="true"><i class="rule__ln"></i><div class="rule__in"><b class="rule__x rule__x--l"></b><b class="rule__x rule__x--r"></b><span class="rule__n">{{ n }}</span><span class="rule__t">{{ label }}</span></div></div>
-{%- endmacro -%}
-
-{%- macro crop() -%}<i class="crop" aria-hidden="true"><b></b><b></b><b></b><b></b></i>{%- endmacro -%}
-
 {%- macro faq(items, title='Questions, answered', lede='Straight answers on what we supply, data center work and how quoting works.') -%}
-<section class="sec has-guides" id="faq">
-  {{ rule('08', 'FAQ') }}
-  <div class="wrap faqx">
-    <header class="faqx__head">
+<section class="sec" id="faq">
+  <div class="wrap">
+    <header class="shead shead--c">
       <h2 class="h2" data-reveal>{{ title }}</h2>
       <p class="lede" data-reveal>{{ lede }}</p>
-      <p class="faq__more">Can not find your answer? <a class="tlink" href="contact.html" data-track="faq_contact">Ask a specialist</a></p>
     </header>
     <div class="faq" data-stagger>
       {% for f in items %}
       <details class="qa"{% if loop.first %} open{% endif %}>
-        <summary><span class="q"><span class="qa__n">{{ '%02d' % loop.index }}</span>{{ f.q }}</span><span class="pm" aria-hidden="true"></span></summary>
+        <summary><span class="q">{{ f.q }}</span><span class="pm" aria-hidden="true"></span></summary>
         <div class="qa__a"><p>{{ f.a }}</p></div>
       </details>
       {% endfor %}
     </div>
+    <p class="faq__more">Can not find your answer? <a class="tlink" href="contact.html" data-track="faq_contact">Ask a specialist</a></p>
   </div>
 </section>
 <script type="application/ld+json">
@@ -111,10 +103,8 @@
 {%- macro lead_check() -%}
 {%- set rows = [('Curtain wall', 26, 'late'), ('Metal panels', 16, 'tight'), ('Access floor', 11, 'ok')] -%}
 {%- set span = 30 -%}{%- set site = 18 -%}
-<section class="lcheck has-guides" id="lead-time-check">
-  {{ rule('07', 'Lead-time check') }}
+<section class="lcheck" id="lead-time-check">
   <div class="lcheck__panel">
-    {{ crop() }}
     <div class="lcheck__top">
       <div>
         <p class="lcheck__pill"><i></i>Free lead-time check</p>
@@ -173,7 +163,6 @@
 {%- macro final_cta(title='Have a project with<br>no room for delay?', lede='Tell us what you are building and when it has to be on site. A specialist replies within one business day.') -%}
 <section class="fcta" data-fcta>
   <div class="fcta__bg" aria-hidden="true"><video muted loop playsinline preload="metadata" poster="assets/img/cta-building-poster.webp" data-fcta-img data-fcta-vid><source src="assets/video/cta-building.mp4" type="video/mp4"></video></div>
-  <div class="fcta__lines" aria-hidden="true"><i class="hl hl--h fl--t"></i><i class="hl hl--h fl--b"></i><div class="fcta__lbox"><i class="hl hl--v fl--l"></i><i class="hl hl--v fl--r"></i><b class="hx fx--lt"></b><b class="hx fx--rt"></b><b class="hx fx--lb"></b><b class="hx fx--rb"></b><p class="fcta__spec"><span>Response time</span>Within one business day</p></div></div>
   <div class="wrap fcta__in">
     <h2 class="h2" data-reveal>{{ title | safe }}</h2>
     <p class="lede" data-reveal>{{ lede }}</p>

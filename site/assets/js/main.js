@@ -80,9 +80,12 @@
     /* Headline word reveal */
     $$('[data-split]').forEach(function (el) {
       if (reduce) return;
-      var words = el.textContent.trim().split(/\s+/);
+      var n = 0;
       el.setAttribute('aria-label', el.textContent.trim());
-      el.innerHTML = words.map(function (wd, i) { return '<span class="split-w" aria-hidden="true"><span style="--i:' + i + '">' + wd + '</span></span>'; }).join(' ');
+      el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(function (line) {
+        var t = d.createElement('div'); t.innerHTML = line;
+        return t.textContent.trim().split(/\s+/).map(function (wd) { return '<span class="split-w" aria-hidden="true"><span style="--i:' + (n++) + '">' + wd + '</span></span>'; }).join(' ');
+      }).join('<br>');
       requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-split'); }); });
     });
 

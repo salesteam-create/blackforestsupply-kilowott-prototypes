@@ -92,23 +92,30 @@
 
 <footer class="ftr">
   <div class="wrap">
-    <div class="ftr__top">
+    <div class="ftr__grid">
       <div class="ftr__brand">
-        <a class="logo" href="index.html" aria-label="Blackforest Supply home"><img src="assets/img/bf-mark-dark.png" width="42" height="28" alt=""><span>Blackforest <b>Supply</b></span></a>
-        <p>Specialty building systems and supply planning for data centers and mission-critical construction. Columbus, Ohio.</p>
-        {{ btn('Request a quote', 'contact.html', 'primary btn--sm', 'ftr_quote') }}
+        <a class="logo logo--light" href="index.html" aria-label="Blackforest Supply home"><img src="assets/img/bf-mark.png" width="42" height="28" alt=""><span>Blackforest <b>Supply</b></span></a>
+        <p>Specialty building systems and supply planning for data centers and mission-critical construction. Critical stock held in Columbus, Ohio, with support from pre-construction to closeout.</p>
+        {{ btn('Request a quote', 'contact.html', 'light btn--sm', 'ftr_quote') }}
       </div>
-      <nav class="ftr__cols" aria-label="Footer">
-        <div><p class="ftr__h">Building systems</p>{% for g in groups %}<a href="{{ g.slug }}.html">{{ g.name }}</a>{% endfor %}</div>
-        <div><p class="ftr__h">Services</p>{% for s in services %}<a href="{{ s.slug }}.html">{{ s.name }}</a>{% endfor %}</div>
-        <div><p class="ftr__h">Company</p><a href="about.html">About</a><a href="index.html#how-we-work">How we work</a><a href="index.html#faq">FAQ</a><a href="contact.html">Contact</a></div>
-        <div><p class="ftr__h">Talk to us</p><a href="tel:+16145550142" data-track="phone">(614) 555-0142</a><a href="mailto:quotes@thebfsupply.com" data-track="email">quotes@thebfsupply.com</a><address>1650 Watermark Dr<br>Columbus, OH 43215</address></div>
-      </nav>
+      <nav class="ftr__col" aria-label="Building systems"><p class="ftr__h">Building systems</p><ul>{% for g in groups %}<li><a href="{{ g.slug }}.html">{{ g.name }}</a></li>{% endfor %}</ul></nav>
+      <nav class="ftr__col" aria-label="Services"><p class="ftr__h">Services</p><ul>{% for sv in services %}<li><a href="{{ sv.slug }}.html">{{ sv.name }}</a></li>{% endfor %}</ul></nav>
+      <nav class="ftr__col" aria-label="Company"><p class="ftr__h">Company</p><ul><li><a href="about.html">About</a></li><li><a href="index.html#how-we-work">How we work</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="contact.html">Contact and quotes</a></li></ul></nav>
+      <div class="ftr__col"><p class="ftr__h">Contact</p>
+        <address>
+          <span class="ftr__k">Visit</span>1650 Watermark Dr<br>Columbus, OH 43215
+          <span class="ftr__k">Call</span><a href="tel:+16145550142" data-track="phone">(614) 555-0142</a>
+          <span class="ftr__k">Email</span><a href="mailto:quotes@thebfsupply.com" data-track="email">quotes@thebfsupply.com</a>
+        </address>
+      </div>
     </div>
-    <div class="ftr__bot">
-      <p>&copy; 2026 Blackforest Supply. All rights reserved.</p>
-      <p><a href="privacy.html">Privacy</a><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></p>
+    <div class="ftr__bar">
+      <p class="ftr__copy">&copy; 2026 Blackforest Supply. All rights reserved.</p>
+      <p class="ftr__pw">Powered by <b>KILOWOTT</b></p>
+      <div class="ftr__links"><a href="privacy.html">Privacy policy</a><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a><a href="#main" class="ftr__totop" data-totop>Back to top <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5"/></svg></a></div>
     </div>
+    <p class="ftr__legal">Product information on this website is general guidance. Specifications, finishes, lead times and warranties are set by each manufacturer and confirmed with every quote. ATAS, Central States, CENTRIA and S-5! are trademarks of their respective owners.</p>
+    <div class="ftr__giant" aria-hidden="true" data-giant>{% for ch in 'BLACKFOREST' %}<span>{{ ch }}</span>{% endfor %}</div>
   </div>
 </footer>
 

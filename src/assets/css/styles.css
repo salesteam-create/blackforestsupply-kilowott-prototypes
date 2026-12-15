@@ -948,3 +948,16 @@ html:not(.js) .fx__s+.fx__s{margin-top:40px}
 .shead .lede,.solo .lede,.h1+.lede,.h2+.lede,.h1+.lede--lg{margin-top:var(--lede-gap)}
 .split-head{align-items:end}
 .nw{white-space:nowrap}
+
+/* Manufacturer marquee (solutions footer) */
+.mq{flex:1 1 520px;min-width:0;display:flex;align-items:center;gap:28px}
+.mq__lbl{flex:none;font-size:var(--fs-sm);color:rgba(255,255,255,.55)}
+.mq__vp{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.mq__track{display:flex;width:max-content;animation:mqRun 32s linear infinite}
+.mq__vp:hover .mq__track{animation-play-state:paused}
+.mq__set{display:flex;flex:none}
+.mq__set b{flex:none;padding:0 28px;font-family:var(--f-head);font-weight:500;font-size:var(--fs-sm);letter-spacing:-.01em;color:#fff;white-space:nowrap;position:relative}
+.mq__set b::after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;border-radius:50%;background:var(--gold);transform:translateY(-50%)}
+@keyframes mqRun{to{transform:translateX(-50%)}}
+@media (max-width:767px){.mq{flex-basis:100%;flex-direction:column;align-items:flex-start;gap:12px}.mq__vp{width:100%}}
+@media (prefers-reduced-motion:reduce){.mq__track{animation:none}}

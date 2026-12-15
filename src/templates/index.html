@@ -79,7 +79,15 @@
     </div>
     <div class="cx__foot">
       <div class="cx__bar" aria-hidden="true"><i data-cx-bar></i></div>
-      <p class="brands brands--dark"><span>Manufacturers we supply include</span><b>ATAS International</b><b>Central States</b><b>CENTRIA</b><b>S-5!</b></p>
+      {%- set mfrs = ['ATAS International','Central States','CENTRIA','S-5!'] -%}
+      <div class="mq">
+        <p class="mq__lbl">Manufacturers we supply include</p>
+        <div class="mq__vp" role="list" aria-label="Manufacturers we supply">
+          <div class="mq__track">
+            {% for half in range(2) %}<div class="mq__set"{% if half %} aria-hidden="true"{% endif %}>{% for r in range(3) %}{% for m in mfrs %}<b{% if not half and r == 0 %} role="listitem"{% endif %}{% if half or r %} aria-hidden="true"{% endif %}>{{ m }}</b>{% endfor %}{% endfor %}</div>{% endfor %}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

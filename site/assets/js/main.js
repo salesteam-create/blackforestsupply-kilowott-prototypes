@@ -431,16 +431,6 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { rootMargin: '200px 0px' }).observe(v);
   })();
-  // Sentence form: size each dropdown to its chosen option
-  (function () {
-    var sels = d.querySelectorAll('.lcf__f select'); if (!sels.length) return;
-    var m = d.createElement('span'); m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:-9999px';
-    d.body.appendChild(m);
-    function fit(s) { var cs = getComputedStyle(s); m.style.font = cs.font; m.style.letterSpacing = cs.letterSpacing; m.textContent = s.options[s.selectedIndex].text; s.style.setProperty('width', Math.ceil(m.getBoundingClientRect().width + parseFloat(cs.fontSize) * 1.5) + 'px', 'important'); }
-    Array.prototype.forEach.call(sels, function (s) { fit(s); s.addEventListener('change', function () { fit(s); }); });
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { Array.prototype.forEach.call(sels, fit); });
-    w.addEventListener('resize', function () { Array.prototype.forEach.call(sels, fit); });
-  })();
   // Services panels: expand the hovered or focused panel
   (function () {
     var ps = d.querySelectorAll('[data-svx-p]'); if (!ps.length) return;

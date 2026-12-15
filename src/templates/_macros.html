@@ -134,13 +134,12 @@
         <input type="hidden" name="page_url"><input type="hidden" name="landing_page"><input type="hidden" name="referrer">
         <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
         <input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="first_touch">
-        <p class="lcf__s">We are building a
-          <span class="f lcf__f"><label class="sr" for="lc-type">Project type</label><select id="lc-type" name="project_type"><option>data center</option><option>healthcare facility</option><option>commercial building</option><option>mixed-use project</option><option>different project</option></select></span>
-          and need materials on site
-          <span class="f lcf__f"><label class="sr" for="lc-when">Needed by</label><select id="lc-when" name="needed_by"><option>in 3 to 6 months</option><option>within 3 months</option><option>in 6 to 12 months</option><option>later than that</option></select></span>.
-          Send the risk list to
-          <span class="f lcf__f lcf__f--mail"><label class="sr" for="lc-mail">Work email</label><input id="lc-mail" type="email" name="email" autocomplete="email" placeholder="your work email" required></span>.
-        </p>
+        <p class="lcf__h">Tell us about the project</p>
+        <div class="lcf__grid">
+          <label class="f lcf__f"><span>Project type</span><select name="project_type"><option>Data center</option><option>Healthcare facility</option><option>Commercial building</option><option>Mixed-use project</option><option>Other</option></select></label>
+          <label class="f lcf__f"><span>Materials needed on site</span><select name="needed_by"><option>Within 3 months</option><option selected>In 3 to 6 months</option><option>In 6 to 12 months</option><option>Later than 12 months</option></select></label>
+          <label class="f lcf__f lcf__f--full"><span>Work email</span><input type="email" name="email" autocomplete="email" placeholder="name@company.com" required></label>
+        </div>
         <div class="lcf__act">
           <label class="lcf__file file"><input type="file" name="files" multiple><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 11V2M4.5 5.5L8 2l3.5 3.5M2 11v3h12v-3"/></svg><span data-file-label>Attach spec or schedule <small>optional</small></span></label>
           <button type="submit" class="btn btn--light"><span>Check my lead times</span>{{ arrow() }}</button>

@@ -113,8 +113,9 @@
       <p class="lede" data-reveal>Share a spec section, a takeoff or a schedule. Within one business day you get the items most likely to hold up your project, with current lead times and approved alternatives.</p>
     </div>
 
+    <div class="lcheck__in">
     <figure class="gt" data-reveal style="--sf:{{ (site / span)|round(4) }}" aria-label="Example: four products ordered today against an on-site date 18 weeks out. Curtain wall arrives 8 weeks late.">
-      <div class="gt__axis" aria-hidden="true"><span class="gt__lab">Example schedule</span><span class="gt__ticks">{% for wk in [0,6,12,18,24,30] %}<i style="left:{{ (wk / span * 100)|round(3) }}%">{{ 'Order today' if wk == 0 else '+' ~ wk ~ ' wks' }}</i>{% endfor %}</span></div>
+      <div class="gt__axis" aria-hidden="true"><span class="gt__lab">Example schedule</span><span class="gt__ticks">{% for wk in [0,12,24,30] %}<i style="left:{{ (wk / span * 100)|round(3) }}%">{{ 'Order today' if wk == 0 else '+' ~ wk ~ ' wks' }}</i>{% endfor %}</span></div>
       <ul class="gt__rows">
         {%- for name, wks, st in rows %}
         <li class="gt__row gt__row--{{ st }}" style="--w:{{ (wks / span * 100)|round(3) }}%;--wf:{{ (wks / span)|round(4) }};--i:{{ loop.index0 }}">
@@ -151,6 +152,7 @@
         <h3 class="h3">Thanks. Your lead-time review is on its way.</h3>
         <pre data-captured></pre>
       </div>
+    </div>
     </div>
   </div>
 </section>

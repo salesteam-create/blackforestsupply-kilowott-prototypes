@@ -290,7 +290,8 @@ main{padding-top:var(--hdr)}
 .lcheck .h2 em{font-style:normal;color:var(--gold-l)}
 .lcheck .lede{color:rgba(255,255,255,.7);margin:0}
 /* schedule view */
-.gt{--nw:clamp(150px,18vw,240px);position:relative;margin:0;padding:0 0 4px;border-top:1px solid rgba(255,255,255,.14)}
+.lcheck__in{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:start}
+.gt{--nw:clamp(140px,12vw,190px);position:relative;margin:0;padding:0 0 4px;border-top:1px solid rgba(255,255,255,.14)}
 .gt__axis{display:flex;align-items:flex-end;height:52px;border-bottom:1px solid rgba(255,255,255,.08)}
 .gt__lab{flex:0 0 var(--nw);padding-bottom:12px;font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4)}
 .gt__ticks{position:relative;flex:1;height:100%}
@@ -318,8 +319,8 @@ main{padding-top:var(--hdr)}
 .gt__cap{display:flex;align-items:center;gap:10px;height:52px;font-size:var(--fs-sm);color:rgba(255,255,255,.7)}
 .gt__cap svg{flex:none;color:var(--gold-l)}
 /* sentence form */
-.lcf{margin-top:clamp(24px,3vw,32px);padding-top:clamp(32px,4vw,48px);border-top:1px solid rgba(255,255,255,.14)}
-.lcf__s{font-family:var(--f-head);font-weight:400;font-size:clamp(1.375rem,2.4vw,2.125rem);line-height:1.7;letter-spacing:-.02em;color:rgba(255,255,255,.55);max-width:30ch;max-width:none}
+.lcf{padding:clamp(24px,2.6vw,36px);border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.03)}
+.lcf__s{font-family:var(--f-head);font-weight:400;font-size:clamp(1.25rem,1.7vw,1.75rem);line-height:1.75;letter-spacing:-.02em;color:rgba(255,255,255,.55);max-width:30ch;max-width:none}
 .lcf__f{display:inline-flex!important;flex-direction:row!important;margin:0!important;vertical-align:baseline;position:relative}
 .lcf__f select,.lcf__f input{width:auto!important;min-height:0!important;padding:0 0 2px!important;border:0!important;border-bottom:1.5px solid rgba(210,180,127,.6)!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:inherit!important;letter-spacing:inherit;color:#fff!important;cursor:pointer;transition:border-color .2s}
 .lcf__f select{padding-right:1.1em!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23d2b47f' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 2px center/.5em!important}
@@ -329,16 +330,21 @@ main{padding-top:var(--hdr)}
 .lcf__f select:hover,.lcf__f input:hover,.lcf__f select:focus,.lcf__f input:focus{border-bottom-color:var(--gold-l)!important;outline:0}
 .lcf__f.is-err input{border-bottom-color:#e57368!important}
 .lcf__f .err{position:absolute;left:0;top:100%;font-family:var(--f-body);font-size:.75rem;letter-spacing:0;line-height:1.3;white-space:nowrap;color:#f19a91}
-.lcf__act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px}
+.lcf__act{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:28px}
+.lcf__act .btn{justify-content:center}
+.lcf__file{justify-content:center}
 .lcf__file{margin:0!important;padding:12px 18px!important;border:1px dashed rgba(210,180,127,.5)!important;border-radius:99px!important;background:none!important;color:rgba(255,255,255,.8)!important;font-size:var(--fs-sm)}
 .lcf__file:hover,.lcf__file.is-drag{border-color:var(--gold-l)!important;background:rgba(210,180,127,.08)!important}
 .lcf__file svg{color:var(--gold-l)}
 .lcf__file small{display:inline!important;margin:0 0 0 4px!important;color:rgba(255,255,255,.45)!important}
-.lcf__note{margin-left:auto;font-size:var(--fs-xs);color:rgba(255,255,255,.5)}
+.lcf__note{width:100%;text-align:center;font-size:var(--fs-xs);color:rgba(255,255,255,.5)}
 .lcf .ok{color:#fff}.lcf .ok pre{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
+@media (max-width:1180px){
+  .lcheck__in{grid-template-columns:1fr}
+  .gt{--nw:clamp(140px,18vw,220px)}
+}
 @media (max-width:991px){
   .lcheck__top{grid-template-columns:1fr;align-items:start}
-  .lcf__note{margin-left:0;width:100%}
 }
 @media (max-width:767px){
   .lcheck{padding:var(--sec) 12px}
@@ -355,7 +361,7 @@ main{padding-top:var(--hdr)}
   .gt__track{height:12px}
   .lcf__f--mail input{width:100%!important}
   .lcf__f--mail{display:flex!important}
-  .lcf__act .btn{width:100%;justify-content:center}
+  
 }
 
 

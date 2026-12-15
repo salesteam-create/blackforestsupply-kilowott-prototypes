@@ -11,32 +11,43 @@
 {% block main %}
 
 {# 1. HERO: white, one message, two actions. Serial position: CTA first. #}
-<section class="hero">
-  <div class="wrap hero__in">
+<section class="hero" data-hero>
+  <div class="hero__media" aria-hidden="true">
+    <div class="hero__slide is-on" data-dur="10" style="background-image:url('assets/img/hero-canyon-poster.webp')"><video class="hero__vid" src="assets/video/hero-canyon.mp4" poster="assets/img/hero-canyon-poster.webp" muted playsinline loop preload="auto"></video></div>
+    <div class="hero__slide" data-dur="5.5" style="background-image:url('assets/img/hero-baku-poster.webp')"><video class="hero__vid" src="assets/video/hero-baku.mp4" poster="assets/img/hero-baku-poster.webp" muted playsinline loop preload="metadata"></video></div>
+    <div class="hero__slide" data-dur="10" style="background-image:url('assets/img/hero-oculus-poster.webp')"><video class="hero__vid" src="assets/video/hero-oculus.mp4" poster="assets/img/hero-oculus-poster.webp" muted playsinline loop preload="metadata"></video></div>
+    <div class="hero__shade"></div>
+  </div>
+  <div class="hero__dots" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+  <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="eyebrow"><span class="dot"></span>Specialty supply for data centers and mission-critical builds</p>
       <h1 class="h1" data-split>The hard-to-source materials, on site before your schedule needs them.</h1>
       <p class="lede lede--lg">Blackforest Supply plans, sources and delivers specialized building systems for contractors and owners who cannot afford a late package. One partner from pre-construction to closeout.</p>
       <div class="hero__act">
         {{ btn('Request a quote', 'contact.html', 'primary', 'hero_quote') }}
-        <a class="btn btn--line" href="#lead-time-check" data-track="hero_leadcheck"><span>Get a free lead-time check</span></a>
+        <a class="btn btn--line btn--glass" href="#lead-time-check" data-track="hero_leadcheck"><span>Get a free lead-time check</span></a>
       </div>
       <p class="micro">{{ check() }} Reply within one business day</p>
     </div>
-    <figure class="hero__media" data-reveal>
-      <img src="assets/img/site-aerial.webp" alt="Construction crew working on a concrete slab, seen from above" width="900" height="1100" fetchpriority="high">
-      <figcaption class="hero__tag"><span class="dot"></span>Critical stock held in Columbus, Ohio</figcaption>
-    </figure>
-  </div>
-  <div class="wrap">
-    <ul class="facts" data-stagger>
-      <li><b>Data centers first</b><span>New builds, expansions and Day 2 work</span></li>
-      <li><b>Critical stock on hand</b><span>Held in Columbus for fast release</span></li>
-      <li><b>Pre-con to closeout</b><span>Involved before the order and after it</span></li>
-      <li><b>One partner</b><span>From exterior envelope to interior tech</span></li>
-    </ul>
+    <aside class="hero__card" aria-label="At a glance">
+      <p class="hero__tag"><span class="dot"></span>Columbus, Ohio</p>
+      <dl>
+        <div><dt>4</dt><dd>Building system groups</dd></div>
+        <div><dt>3</dt><dd>Jobsite and retrofit services</dd></div>
+        <div><dt>1 day</dt><dd>Quote response target</dd></div>
+      </dl>
+    </aside>
   </div>
 </section>
+<div class="wrap">
+  <ul class="facts" data-stagger>
+    <li><b>Data centers first</b><span>New builds, expansions and Day 2 work</span></li>
+    <li><b>Critical stock on hand</b><span>Held in Columbus for fast release</span></li>
+    <li><b>Pre-con to closeout</b><span>Involved before the order and after it</span></li>
+    <li><b>One partner</b><span>From exterior envelope to interior tech</span></li>
+  </ul>
+</div>
 
 {# 2. SOLUTIONS: editorial index. Miller: 4 + 3 chunks. #}
 <section class="sec" id="solutions">

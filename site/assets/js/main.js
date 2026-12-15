@@ -93,6 +93,33 @@
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
     $$('[data-reveal],[data-stagger]').forEach(function (el) { io.observe(el); });
 
+    /* Hero video crossfade */
+    var hero = $('[data-hero]');
+    if (hero) {
+      var slides = $$('.hero__slide', hero), vids = slides.map(function (s) { return $('video', s); }), dots = $$('.hero__dots i', hero), cur = 0;
+      var playV = function (i) { var v = vids[i]; if (!v || reduce) return; try { v.currentTime = 0; } catch (e) {} var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+      var durOf = function (i) { return parseFloat(slides[i].dataset.dur) || 7; };
+      var fillDot = function (i) { if (dots[i] && hasG && !reduce) gsap.fromTo(dots[i], { scaleY: 0, transformOrigin: 'top' }, { scaleY: 1, duration: durOf(i), ease: 'none' }); };
+      var schedule = function () { setTimeout(function () { if (d.hidden) schedule(); else next(); }, durOf(cur) * 1000); };
+      var next = function () {
+        var prev = cur; cur = (cur + 1) % slides.length;
+        var nv = vids[(cur + 1) % slides.length]; if (nv && nv.preload !== 'auto') { nv.preload = 'auto'; nv.load(); }
+        slides[cur].classList.add('is-on'); playV(cur);
+        if (hasG) {
+          gsap.fromTo(slides[cur], { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.inOut' });
+          gsap.to(slides[prev], { opacity: 0, duration: 1.6, ease: 'power2.inOut', onComplete: function () { slides[prev].classList.remove('is-on'); if (vids[prev]) vids[prev].pause(); } });
+          if (dots[prev]) gsap.to(dots[prev], { scaleY: 0, transformOrigin: 'bottom', duration: 0.6 });
+        } else { slides[prev].classList.remove('is-on'); slides[prev].style.opacity = 0; slides[cur].style.opacity = 1; }
+        fillDot(cur); schedule();
+      };
+      playV(0);
+      if (slides.length > 1 && !reduce) { if (vids[1]) vids[1].preload = 'auto'; fillDot(0); schedule(); }
+      if (hasG && !reduce) {
+        gsap.to($('.hero__grid', hero), { yPercent: -14, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+        gsap.to($('.hero__media', hero), { yPercent: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      }
+    }
+
     /* Scroll-zoom video */
     $$('[data-vx]').forEach(function (sec) {
       var vid = $('[data-vx-vid]', sec), frame = $('[data-vx-frame]', sec);

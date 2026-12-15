@@ -101,7 +101,7 @@
 
 {#- Lead magnet: the one green section. Von Restorff: it is the visually distinct block. -#}
 {%- macro lead_check() -%}
-{%- set rows = [('Unitized curtain wall', 26, 'late'), ('Metal composite panels', 16, 'tight'), ('Raised access floor', 11, 'ok'), ('Acoustic ceiling system', 4, 'ok')] -%}
+{%- set rows = [('Curtain wall', 26, 'late'), ('Metal panels', 16, 'tight'), ('Access floor', 11, 'ok')] -%}
 {%- set span = 30 -%}{%- set site = 18 -%}
 <section class="lcheck" id="lead-time-check">
   <div class="lcheck__panel">
@@ -114,19 +114,22 @@
     </div>
 
     <div class="lcheck__in">
-    <figure class="gt" data-reveal style="--sf:{{ (site / span)|round(4) }}" aria-label="Example: four products ordered today against an on-site date 18 weeks out. Curtain wall arrives 8 weeks late.">
-      <div class="gt__axis" aria-hidden="true"><span class="gt__lab">Example schedule</span><span class="gt__ticks">{% for wk in [0,12,24,30] %}<i style="left:{{ (wk / span * 100)|round(3) }}%">{{ 'Order today' if wk == 0 else '+' ~ wk ~ ' wks' }}</i>{% endfor %}</span></div>
+    <div class="lcg" data-reveal>
+    <div class="lcg__top"><p class="lcg__h">Sample result</p><span class="lcg__tag">Ordered today</span></div>
+    <figure class="gt" style="--sf:{{ (site / span)|round(4) }}" aria-label="Sample result: three products ordered today against an on-site date 18 weeks out. Curtain wall arrives 8 weeks late.">
+      <div class="gt__axis" aria-hidden="true"><span class="gt__lab"></span><span class="gt__ticks">{% for wk in [0,30] %}<i style="left:{{ (wk / span * 100)|round(3) }}%">{{ 'Today' if wk == 0 else '+' ~ wk ~ ' wks' }}</i>{% endfor %}</span></div>
       <ul class="gt__rows">
         {%- for name, wks, st in rows %}
         <li class="gt__row gt__row--{{ st }}" style="--w:{{ (wks / span * 100)|round(3) }}%;--wf:{{ (wks / span)|round(4) }};--i:{{ loop.index0 }}">
-          <span class="gt__n">{{ name }}<span class="gt__wk"> · {{ wks }} wks</span>{% if st == 'late' %} <i class="gt__late">Late by {{ wks - site }} wks</i>{% endif %}</span>
-          <span class="gt__track"><span class="gt__bar"><b>{{ wks }} wks</b></span>{% if st == 'tight' %}<span class="gt__flag">{{ site - wks }} wks buffer</span>{% endif %}</span>
+          <span class="gt__n">{{ name }}<span class="gt__wk"> · {{ wks }} wks</span>{% if st == 'late' %} <i class="gt__late">{{ wks - site }} wks late</i>{% endif %}</span>
+          <span class="gt__track"><span class="gt__bar"><b>{{ wks }} wks</b></span>{% if st == 'tight' %}<span class="gt__flag">{{ site - wks }} wks spare</span>{% endif %}</span>
         </li>
         {%- endfor %}
       </ul>
-      <span class="gt__site" aria-hidden="true"><em>Your on-site date</em></span>
-      <figcaption class="gt__cap">{{ check() }}We found an approved curtain wall alternative that lands 9 weeks sooner.</figcaption>
+      <span class="gt__site" aria-hidden="true"><em>On site</em></span>
+      <figcaption class="gt__cap">{{ check() }}Approved alternative found: 9 wks sooner.</figcaption>
     </figure>
+    </div>
 
     <div class="lcf">
       <form class="qform qform--mini lcf__form" novalidate>

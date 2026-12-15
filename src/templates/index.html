@@ -30,15 +30,11 @@
       </div>
       <p class="micro">{{ check() }} Reply within one business day</p>
     </div>
-    <aside class="hero__card" aria-label="At a glance">
-      <p class="hero__tag"><span class="dot"></span>Columbus, Ohio</p>
-      <dl>
-        <div><dt>4</dt><dd>Building system groups</dd></div>
-        <div><dt>3</dt><dd>Jobsite and retrofit services</dd></div>
-        <div><dt>1 day</dt><dd>Quote response target</dd></div>
-      </dl>
-    </aside>
   </div>
+</section>
+
+<section class="mq" aria-label="At a glance">
+  <div class="mq__track"><ul class="mq__run"><li class="mq__i"><span>Columbus, Ohio</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><b>4</b><span>Building system groups</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><b>3</b><span>Jobsite and retrofit services</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><b>1 day</b><span>Quote response target</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><span>Data centers first</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><span>Critical stock on hand</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><span>Pre-construction to closeout</span></li><li class="mq__sep" aria-hidden="true"></li></ul><ul class="mq__run" aria-hidden="true"><li class="mq__i"><span>Columbus, Ohio</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><b>4</b><span>Building system groups</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><b>3</b><span>Jobsite and retrofit services</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><b>1 day</b><span>Quote response target</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><span>Data centers first</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><span>Critical stock on hand</span></li><li class="mq__sep" aria-hidden="true"></li><li class="mq__i"><span>Pre-construction to closeout</span></li><li class="mq__sep" aria-hidden="true"></li></ul></div>
 </section>
 
 {# 2. SOLUTIONS: dark carousel, 4 groups + 3 services #}
@@ -147,37 +143,41 @@
   </div>
 </section>
 
-{# 7. HOW WE WORK: interactive timeline #}
+{# 7. HOW WE WORK: numbered stages with photos #}
+{% set stages = [
+  ("Pre-construction", "We review drawings and specs, flag long-lead and hard-to-source items, and suggest approved alternatives while there is still time to change.", "Spec and long-lead review", "plans.webp", '<rect x="6" y="5" width="16" height="20" rx="2"/><path d="M11 3h6v4h-6zM10 15l3 3 5-6"/>'),
+  ("Procurement", "Quotes come with confirmed lead times. We lock in production slots and plan releases against your schedule, not the factory's.", "Confirmed lead times", "step-submittals.webp", '<path d="M5 22V9l9-5 9 5v13"/><path d="M5 22h18M10 22v-7h8v7M10 12h8"/>'),
+  ("Delivery", "Critical stock is held in Columbus and released in install sequence, so crews get what the next area needs and nothing sits in the way.", "Sequenced releases", "step-delivery.webp", '<path d="M3 8h13v11H3zM16 12h5l3 4v3h-8"/><circle cx="8" cy="21" r="2"/><circle cx="20" cy="21" r="2"/>'),
+  ("Installation support", "Our team stays reachable for site questions, missing pieces and changes, and turns replacements around fast when something is damaged.", "One contact on site", "team-onsite.webp", '<path d="M5 18a9 9 0 0 1 18 0"/><path d="M3 18h22v3H3zM14 9V6M11 10V7.5M17 10V7.5"/>'),
+  ("Closeout", "Warranties, documentation and attic stock handed over in one place, and we stay on call for Day 2 expansion and retrofit work.", "Docs and Day 2 support", "steel-frame.webp", '<circle cx="10" cy="17" r="5"/><path d="M13.5 13.5L24 3M20 7l3 3M17 10l2 2"/>')
+] %}
 <section class="sec" id="how-we-work">
   <div class="wrap">
     <div class="split-head">
-      {{ head('Involved from pre-construction to closeout.', '', 'How we work') }}
+      <div class="shead">
+        <p class="cx__eb cx__eb--dark"><i></i>How we work</p>
+        <h2 class="h2" data-reveal>Involved from pre-construction to closeout.</h2>
+      </div>
       <p class="lede">Most delays start long before material is late. We step in early and stay until the last package is signed off.</p>
     </div>
-    <div class="tl" data-tabs>
-      <div class="tl__bar" role="tablist" aria-label="Project stages">
-        {% set stages = [
-          ("Pre-construction", "We review drawings and specifications, flag long-lead and hard-to-source items, and suggest approved alternatives while there is still time to change.", "Spec and long-lead review", "plans.webp"),
-          ("Procurement", "Quotes come with confirmed lead times. We lock in production slots and plan releases against your schedule, not the factory's.", "Confirmed lead times with every quote", "step-submittals.webp"),
-          ("Delivery", "Critical stock is held in Columbus and released in install sequence, so crews get what they need for the next area and nothing sits in the way.", "Sequenced, staged releases", "step-delivery.webp"),
-          ("Installation support", "Our team stays reachable on site questions, missing pieces and changes, and coordinates replacements fast when something is damaged.", "One contact on site issues", "team-onsite.webp"),
-          ("Closeout", "Warranties, documentation and attic stock handed over in one place, and we stay on call for Day 2 expansion and retrofit work.", "Documentation and Day 2 support", "steel-frame.webp")
-        ] %}
-        {% for s in stages %}<button role="tab" id="tl-t{{ loop.index }}" aria-controls="tl-p{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><span>0{{ loop.index }}</span>{{ s[0] }}</button>{% endfor %}
-        <i class="tl__track" aria-hidden="true"><i data-tl-fill></i></i>
-      </div>
-      {% for s in stages %}
-      <div class="tl__panel{% if loop.first %} is-on{% endif %}" role="tabpanel" id="tl-p{{ loop.index }}" aria-labelledby="tl-t{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
-        <div class="tl__txt">
-          <p class="tl__k">Stage 0{{ loop.index }}</p>
-          <h3 class="h3">{{ s[0] }}</h3>
-          <p>{{ s[1] }}</p>
-          <p class="tl__out">{{ check() }}{{ s[2] }}</p>
-        </div>
-        <figure class="tl__img"><img src="assets/img/{{ s[3] }}" alt="" loading="lazy" width="720" height="480"></figure>
-      </div>
+    <ol class="steps" data-steps>
+      {% for st in stages %}
+      <li class="step" style="--i:{{ loop.index0 }}">
+        <div class="step__rail" aria-hidden="true"><span class="step__n">{{ '%02d' % loop.index }}</span><i class="step__line"><i></i></i></div>
+        <article class="step__card">
+          <figure class="step__img">
+            <img src="assets/img/{{ st[3] }}" alt="" loading="lazy" width="480" height="360">
+            <span class="step__ico"><svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ st[4] }}</svg></span>
+          </figure>
+          <div class="step__body">
+            <h3 class="h4"><span class="sr">Stage {{ loop.index }}: </span>{{ st[0] }}</h3>
+            <p>{{ st[1] }}</p>
+            <p class="step__out">{{ check() }}{{ st[2] }}</p>
+          </div>
+        </article>
+      </li>
       {% endfor %}
-    </div>
+    </ol>
   </div>
 </section>
 

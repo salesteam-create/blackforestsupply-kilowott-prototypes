@@ -366,6 +366,31 @@
       ScrollTrigger.create({ trigger: giant, start: 'top bottom', once: true, onEnter: function () { gsap.to(letters, { yPercent: 0, opacity: 1, duration: 1.4, ease: 'expo.out', stagger: 0.04 }); } });
     }
 
+    /* Final CTA photo drift */
+    if (hasG && !reduce) {
+      $$('[data-fcta]').forEach(function (sec) {
+        gsap.fromTo($('[data-fcta-img]', sec), { yPercent: -6, scale: 1.08 }, { yPercent: 6, scale: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+    }
+
+    /* How we work: stages light up in order as the section scrolls */
+    $$('[data-steps]').forEach(function (list) {
+      var steps = $$('.step', list);
+      if (!hasG || reduce) { steps.forEach(function (st) { st.classList.add('is-on'); }); return; }
+      steps.forEach(function (st) { st.style.setProperty('--fill', 0); });
+      ScrollTrigger.create({
+        trigger: list, start: 'top 75%', end: 'bottom 55%', scrub: true,
+        onUpdate: function (self) {
+          var p = self.progress * steps.length;
+          steps.forEach(function (st, i) {
+            var f = Math.max(0, Math.min(1, p - i));
+            st.style.setProperty('--fill', f.toFixed(3));
+            st.classList.toggle('is-on', f > 0.02);
+          });
+        }
+      });
+    });
+
     /* Click tracking */
     d.addEventListener('click', function (e) {
       var t = e.target.closest('[data-track]');

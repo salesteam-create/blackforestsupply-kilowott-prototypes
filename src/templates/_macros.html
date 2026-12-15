@@ -76,21 +76,22 @@
 </div>
 {%- endmacro -%}
 
-{%- macro faq(items, title='Questions, answered') -%}
+{%- macro faq(items, title='Questions, answered', lede='Straight answers on what we supply, data center work and how quoting works.') -%}
 <section class="sec" id="faq">
-  <div class="wrap faq">
-    <div class="faq__side">
+  <div class="wrap">
+    <header class="shead shead--c">
       <h2 class="h2" data-reveal>{{ title }}</h2>
-      <p class="lede">Can not find your answer? <a class="tlink" href="contact.html" data-track="faq_contact">Ask a specialist</a></p>
-    </div>
-    <div class="faq__list">
+      <p class="lede" data-reveal>{{ lede }}</p>
+    </header>
+    <div class="faq" data-stagger>
       {% for f in items %}
       <details class="qa"{% if loop.first %} open{% endif %}>
-        <summary><span>{{ f.q }}</span><i aria-hidden="true"></i></summary>
+        <summary><span class="q">{{ f.q }}</span><span class="pm" aria-hidden="true"></span></summary>
         <div class="qa__a"><p>{{ f.a }}</p></div>
       </details>
       {% endfor %}
     </div>
+    <p class="faq__more">Can not find your answer? <a class="tlink" href="contact.html" data-track="faq_contact">Ask a specialist</a></p>
   </div>
 </section>
 <script type="application/ld+json">
@@ -136,18 +137,15 @@
 </section>
 {%- endmacro -%}
 
-{%- macro final_cta(title='Have a project with no room for delay?', lede='Tell us what you are building and when it has to be on site. A specialist replies within one business day.') -%}
-<section class="sec sec--tight">
-  <div class="wrap">
-    <div class="fcta" data-reveal>
-      <div>
-        <h2 class="h2">{{ title }}</h2>
-        <p class="lede">{{ lede }}</p>
-      </div>
-      <div class="fcta__act">
-        {{ btn('Request a quote', 'contact.html', 'primary', 'cta_quote') }}
-        <a class="tlink" href="tel:+16145550142" data-track="phone">Or call (614) 555-0142</a>
-      </div>
+{%- macro final_cta(title='Have a project with<br>no room for delay?', lede='Tell us what you are building and when it has to be on site. A specialist replies within one business day.') -%}
+<section class="fcta" data-fcta>
+  <div class="fcta__bg" aria-hidden="true"><img src="assets/img/cta-cranes.webp" alt="" loading="lazy" width="2400" height="1655" data-fcta-img></div>
+  <div class="wrap fcta__in">
+    <h2 class="h2" data-reveal>{{ title | safe }}</h2>
+    <p class="lede" data-reveal>{{ lede }}</p>
+    <div class="fcta__act" data-reveal>
+      {{ btn('Request a quote', 'contact.html', 'light', 'cta_quote') }}
+      <a class="tlink tlink--light" href="tel:+16145550142" data-track="phone">Or call (614) 555-0142</a>
     </div>
   </div>
 </section>

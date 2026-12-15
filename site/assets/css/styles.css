@@ -903,7 +903,7 @@ html:not(.js) .fx__s+.fx__s{margin-top:40px}
 .hero__bar:hover::before{background:rgba(255,255,255,.55)}
 .hero__bar:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
 .hero__side{display:flex;flex-direction:column;gap:20px}
-.hero__lede{font-size:.9375rem;line-height:1.6;color:rgba(255,255,255,.85)}
+.hero__lede{font-size:.9375rem;line-height:1.6;color:rgba(255,255,255,.9);text-shadow:0 1px 14px rgba(0,0,0,.55)}
 @media (min-width:992px) and (max-width:1240px){
   .hero__grid{grid-template-columns:minmax(0,1fr) 300px;gap:32px}
 }

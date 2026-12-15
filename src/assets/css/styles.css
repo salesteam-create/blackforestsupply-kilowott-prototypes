@@ -437,7 +437,7 @@ main{padding-top:var(--hdr)}
 .vx{position:relative;height:100vh;height:100svh;overflow:hidden}
 .vx__frame{position:absolute;inset:0;clip-path:inset(16% 20% 16% 20% round 24px);will-change:clip-path}
 .vx__frame video{width:100%;height:100%;object-fit:cover;will-change:transform}
-.vx__shade{position:absolute;inset:0;z-index:1;background:radial-gradient(75% 65% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.3) 70%,rgba(0,0,0,.2));opacity:0;pointer-events:none}
+.vx__shade{position:absolute;inset:0;z-index:1;background:radial-gradient(75% 65% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,.4) 70%,rgba(0,0,0,.3));opacity:0;pointer-events:none}
 .vx__cap{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;pointer-events:none}
 .vx__cap p{font-family:var(--f-head);font-weight:500;font-size:clamp(2rem,1rem + 4.2vw,5.25rem);letter-spacing:-.035em;line-height:1.02;max-width:20ch;text-shadow:0 2px 40px rgba(0,0,0,.3)}
 .vx__l{display:block}

@@ -13,31 +13,78 @@
       "seo_title": "Exterior Architectural Systems Supplier, Columbus OH | Facades, Rainscreen, Metal Panels | Blackforest Supply",
       "seo_desc": "Facade, rainscreen, insulated and single-skin metal wall panels, standing seam roofing, louvers and sunshades for commercial and data center projects. Lead times confirmed with every quote.",
       "systems": [
-        {"name": "Rainscreen and composite facades", "text": "Plate, composite and perforated panel systems for architect-led facades."},
-        {"name": "Insulated metal wall panels", "text": "Fast-enclosure wall systems for data centers, cold storage and industrial buildings."},
-        {"name": "Single-skin wall panels", "text": "Concealed and exposed-fastener profiles for commercial and metal buildings."},
-        {"name": "Standing seam metal roofing", "text": "Structural and architectural roof systems with matched trim and accessories."},
-        {"name": "Louvers, sunshades and screening", "text": "Architectural louvers, equipment screens and sun control for ventilation and shading."},
-        {"name": "Soffits, fascia and trim", "text": "Metal soffit panels and trim matched to the wall and roof package."}
+        {
+          "name": "Rainscreen and composite facades",
+          "text": "Plate, composite and perforated panel systems for architect-led facades."
+        },
+        {
+          "name": "Insulated metal wall panels",
+          "text": "Fast-enclosure wall systems for data centers, cold storage and industrial buildings."
+        },
+        {
+          "name": "Single-skin wall panels",
+          "text": "Concealed and exposed-fastener profiles for commercial and metal buildings."
+        },
+        {
+          "name": "Standing seam metal roofing",
+          "text": "Structural and architectural roof systems with matched trim and accessories."
+        },
+        {
+          "name": "Louvers, sunshades and screening",
+          "text": "Architectural louvers, equipment screens and sun control for ventilation and shading."
+        },
+        {
+          "name": "Soffits, fascia and trim",
+          "text": "Metal soffit panels and trim matched to the wall and roof package."
+        }
       ],
-      "uses": ["Data center shells", "Commercial and office", "Healthcare and institutional", "Industrial and cold storage", "Re-clad and retrofit"],
-      "brands": ["ATAS International", "Central States", "CENTRIA", "S-5!"],
+      "uses": [
+        "Data center shells",
+        "Commercial and office",
+        "Healthcare and institutional",
+        "Industrial and cold storage",
+        "Re-clad and retrofit"
+      ],
+      "brands": [
+        "ATAS International",
+        "Central States",
+        "CENTRIA",
+        "S-5!"
+      ],
       "proof": [
-        {"t": "One package", "d": "Panels, trim, fasteners and attachments quoted together, so nothing small holds up the enclosure."},
-        {"t": "Lead times first", "d": "Every quote states lead times and flags long-lead profiles and finishes before you commit."},
-        {"t": "Sequenced release", "d": "Material released by elevation or phase so the site is not storing what it cannot install yet."}
+        {
+          "t": "One package",
+          "d": "Panels, trim, fasteners and attachments quoted together, so nothing small holds up the enclosure."
+        },
+        {
+          "t": "Lead times first",
+          "d": "Every quote states lead times and flags long-lead profiles and finishes before you commit."
+        },
+        {
+          "t": "Sequenced release",
+          "d": "Material released by elevation or phase so the site is not storing what it cannot install yet."
+        }
       ],
       "faq": [
-        {"q": "Which facade and metal panel brands does Blackforest Supply carry?", "a": "Blackforest Supply supplies exterior systems from manufacturers including ATAS International, Central States, CENTRIA and S-5!. Tell us the specified product and we will confirm availability, lead time and approved equivalents."},
-        {"q": "Can you supply insulated metal panels for a data center shell?", "a": "Yes. Insulated metal wall panels are one of the most common enclosure systems on data center projects. We confirm panel lead times at quote stage and plan releases around the enclosure schedule."},
-        {"q": "What do you need to quote an exterior package?", "a": "Elevations or a spec section, approximate quantities, the required on-site date and the project ZIP code. Drawings help us catch trim, closures and accessories that are easy to miss."}
+        {
+          "q": "Which facade and metal panel brands does Blackforest Supply carry?",
+          "a": "Blackforest Supply supplies exterior systems from manufacturers including ATAS International, Central States, CENTRIA and S-5!. Tell us the specified product and we will confirm availability, lead time and approved equivalents."
+        },
+        {
+          "q": "Can you supply insulated metal panels for a data center shell?",
+          "a": "Yes. Insulated metal wall panels are one of the most common enclosure systems on data center projects. We confirm panel lead times at quote stage and plan releases around the enclosure schedule."
+        },
+        {
+          "q": "What do you need to quote an exterior package?",
+          "a": "Elevations or a spec section, approximate quantities, the required on-site date and the project ZIP code. Drawings help us catch trim, closures and accessories that are easy to miss."
+        }
       ]
     },
     {
       "slug": "envelope-performance-components",
       "kind": "group",
       "name": "Envelope Performance Components",
-      "short": "Air and water barriers, expansion joints, flashing, attachments and snow retention.",
+      "short": "Air and water barriers, joints, flashing and attachments that keep a building protected and durable over time.",
       "nav": "Barriers, joints, attachments",
       "image": "bf-envelope.webp",
       "alt": "Building envelope with louvers and an overhead door",
@@ -46,24 +93,68 @@
       "seo_title": "Building Envelope Components Supplier | Air Barriers, Expansion Joints, Roof Attachments | Blackforest Supply",
       "seo_desc": "Air and water barriers, expansion joints, flashing, sealants, roof attachments and S-5! snow retention for commercial and data center building envelopes.",
       "systems": [
-        {"name": "Air and water barriers", "text": "Fluid-applied and sheet barrier systems for continuous envelope protection."},
-        {"name": "Expansion joint systems", "text": "Wall, roof and floor joint covers for building movement and fire-rated assemblies."},
-        {"name": "Flashing and transitions", "text": "Through-wall flashing, transition membranes and terminations at openings."},
-        {"name": "Roof attachments", "text": "Non-penetrating clamps and brackets for equipment, walkways and solar on metal roofs."},
-        {"name": "Snow retention", "text": "Engineered snow guard layouts that protect people, equipment and lower roofs."},
-        {"name": "Sealants and accessories", "text": "Compatible sealants, tapes and fasteners matched to each system."}
+        {
+          "name": "Air and water barriers",
+          "text": "Fluid-applied and sheet barrier systems for continuous envelope protection."
+        },
+        {
+          "name": "Expansion joint systems",
+          "text": "Wall, roof and floor joint covers for building movement and fire-rated assemblies."
+        },
+        {
+          "name": "Flashing and transitions",
+          "text": "Through-wall flashing, transition membranes and terminations at openings."
+        },
+        {
+          "name": "Roof attachments",
+          "text": "Non-penetrating clamps and brackets for equipment, walkways and solar on metal roofs."
+        },
+        {
+          "name": "Snow retention",
+          "text": "Engineered snow guard layouts that protect people, equipment and lower roofs."
+        },
+        {
+          "name": "Sealants and accessories",
+          "text": "Compatible sealants, tapes and fasteners matched to each system."
+        }
       ],
-      "uses": ["Data center envelopes", "Mission-critical facilities", "Commercial and institutional", "Metal roof retrofits", "Cold climates"],
-      "brands": ["S-5!"],
+      "uses": [
+        "Data center envelopes",
+        "Mission-critical facilities",
+        "Commercial and institutional",
+        "Metal roof retrofits",
+        "Cold climates"
+      ],
+      "brands": [
+        "S-5!"
+      ],
       "proof": [
-        {"t": "Compatibility checked", "d": "Barriers, sealants and flashing matched so the assembly is warrantable as a system."},
-        {"t": "Nothing left off", "d": "We read the details for transitions and terminations that are easy to miss on a takeoff."},
-        {"t": "Engineered layouts", "d": "Snow retention and attachment layouts prepared for submittal, not guessed in the field."}
+        {
+          "t": "Compatibility checked",
+          "d": "Barriers, sealants and flashing matched so the assembly is warrantable as a system."
+        },
+        {
+          "t": "Nothing left off",
+          "d": "We read the details for transitions and terminations that are easy to miss on a takeoff."
+        },
+        {
+          "t": "Engineered layouts",
+          "d": "Snow retention and attachment layouts prepared for submittal, not guessed in the field."
+        }
       ],
       "faq": [
-        {"q": "Why source envelope components with the main exterior package?", "a": "Barriers, flashing and joints must be compatible with the panels and roof they connect to. Sourcing them together avoids gaps in warranty and missing items that stop the envelope from closing."},
-        {"q": "Do you provide snow retention layouts?", "a": "Yes. We prepare snow retention and roof attachment layouts for metal roofs based on roof geometry and local snow load, ready for submittal."},
-        {"q": "Can you help when a specified barrier has a long lead time?", "a": "Yes. We flag long-lead components at quote stage and propose approved equivalents where the specification allows."}
+        {
+          "q": "Why source envelope components with the main exterior package?",
+          "a": "Barriers, flashing and joints must be compatible with the panels and roof they connect to. Sourcing them together avoids gaps in warranty and missing items that stop the envelope from closing."
+        },
+        {
+          "q": "Do you provide snow retention layouts?",
+          "a": "Yes. We prepare snow retention and roof attachment layouts for metal roofs based on roof geometry and local snow load, ready for submittal."
+        },
+        {
+          "q": "Can you help when a specified barrier has a long lead time?",
+          "a": "Yes. We flag long-lead components at quote stage and propose approved equivalents where the specification allows."
+        }
       ]
     },
     {
@@ -79,21 +170,54 @@
       "seo_title": "Interior Architectural Finishes Supplier | Specialty Ceilings, Wall Panels, Acoustics | Blackforest Supply",
       "seo_desc": "Specialty ceilings, architectural wall panels, acoustic systems and metal finishes for commercial, lobby and mission-critical interiors. Sourced early, delivered when the space is ready.",
       "systems": [
-        {"name": "Specialty ceilings", "text": "Linear, baffle, metal and wood-look ceiling systems for lobbies and workspaces."},
-        {"name": "Architectural wall panels", "text": "Feature wall, cladding and wainscot systems for high-traffic interiors."},
-        {"name": "Acoustic systems", "text": "Acoustic panels and treatments for open offices, control rooms and amenity spaces."},
-        {"name": "Architectural metals", "text": "Metal trims, column covers and finish details that complete the space."}
+        {
+          "name": "Specialty ceilings",
+          "text": "Linear, baffle, metal and wood-look ceiling systems for lobbies and workspaces."
+        },
+        {
+          "name": "Architectural wall panels",
+          "text": "Feature wall, cladding and wainscot systems for high-traffic interiors."
+        },
+        {
+          "name": "Acoustic systems",
+          "text": "Acoustic panels and treatments for open offices, control rooms and amenity spaces."
+        },
+        {
+          "name": "Architectural metals",
+          "text": "Metal trims, column covers and finish details that complete the space."
+        }
       ],
-      "uses": ["Corporate and office", "Lobbies and amenity spaces", "Data center support spaces", "Healthcare and education", "Hospitality"],
+      "uses": [
+        "Corporate and office",
+        "Lobbies and amenity spaces",
+        "Data center support spaces",
+        "Healthcare and education",
+        "Hospitality"
+      ],
       "brands": [],
       "proof": [
-        {"t": "Ordered early", "d": "Long-lead finishes are released at the right time and held until the space is ready."},
-        {"t": "Samples to site", "d": "Finish samples and mockups coordinated with the design team before release."},
-        {"t": "Protected delivery", "d": "Finished goods delivered when the area is clean, closed and ready to receive them."}
+        {
+          "t": "Ordered early",
+          "d": "Long-lead finishes are released at the right time and held until the space is ready."
+        },
+        {
+          "t": "Samples to site",
+          "d": "Finish samples and mockups coordinated with the design team before release."
+        },
+        {
+          "t": "Protected delivery",
+          "d": "Finished goods delivered when the area is clean, closed and ready to receive them."
+        }
       ],
       "faq": [
-        {"q": "What interior finishes does Blackforest Supply source?", "a": "Specialty ceilings, architectural wall panels, acoustic systems and architectural metal finishes for commercial and mission-critical interiors."},
-        {"q": "Can you hold finished materials until the space is ready?", "a": "Yes. We plan deliveries so finished materials arrive when the area can receive them, which reduces damage and rework."}
+        {
+          "q": "What interior finishes does Blackforest Supply source?",
+          "a": "Specialty ceilings, architectural wall panels, acoustic systems and architectural metal finishes for commercial and mission-critical interiors."
+        },
+        {
+          "q": "Can you hold finished materials until the space is ready?",
+          "a": "Yes. We plan deliveries so finished materials arrive when the area can receive them, which reduces damage and rework."
+        }
       ]
     },
     {
@@ -109,21 +233,54 @@
       "seo_title": "Raised Access Floor, Containment and Technology Interior Systems | Blackforest Supply",
       "seo_desc": "Raised access flooring, hot and cold aisle containment, modular walls and technology-ready interior systems for data centers, control rooms and mission-critical spaces.",
       "systems": [
-        {"name": "Raised access flooring", "text": "Floor systems for cable and air distribution in data halls and control rooms."},
-        {"name": "Aisle containment", "text": "Hot and cold aisle containment that improves cooling efficiency."},
-        {"name": "Modular and demountable walls", "text": "Reconfigurable wall systems for spaces that will change with the equipment."},
-        {"name": "Cable management", "text": "Overhead and underfloor pathways that keep technology spaces serviceable."}
+        {
+          "name": "Raised access flooring",
+          "text": "Floor systems for cable and air distribution in data halls and control rooms."
+        },
+        {
+          "name": "Aisle containment",
+          "text": "Hot and cold aisle containment that improves cooling efficiency."
+        },
+        {
+          "name": "Modular and demountable walls",
+          "text": "Reconfigurable wall systems for spaces that will change with the equipment."
+        },
+        {
+          "name": "Cable management",
+          "text": "Overhead and underfloor pathways that keep technology spaces serviceable."
+        }
       ],
-      "uses": ["Data halls", "Control and operations rooms", "Network and telecom rooms", "Labs and test spaces", "Day 2 upgrades"],
+      "uses": [
+        "Data halls",
+        "Control and operations rooms",
+        "Network and telecom rooms",
+        "Labs and test spaces",
+        "Day 2 upgrades"
+      ],
       "brands": [],
       "proof": [
-        {"t": "Built for change", "d": "Systems chosen so the next equipment refresh does not mean a new interior."},
-        {"t": "Live-site aware", "d": "Deliveries planned around operating facilities, access windows and security rules."},
-        {"t": "Fast turns", "d": "Critical items held so expansions and retrofits are not waiting on material."}
+        {
+          "t": "Built for change",
+          "d": "Systems chosen so the next equipment refresh does not mean a new interior."
+        },
+        {
+          "t": "Live-site aware",
+          "d": "Deliveries planned around operating facilities, access windows and security rules."
+        },
+        {
+          "t": "Fast turns",
+          "d": "Critical items held so expansions and retrofits are not waiting on material."
+        }
       ],
       "faq": [
-        {"q": "Do you supply raised access floors and containment for data centers?", "a": "Yes. Blackforest Supply sources raised access flooring, hot and cold aisle containment and modular interior systems for new data halls and Day 2 upgrades."},
-        {"q": "Can you deliver to an operating data center?", "a": "Yes. We plan deliveries around the access windows, security requirements and staging limits of live facilities."}
+        {
+          "q": "Do you supply raised access floors and containment for data centers?",
+          "a": "Yes. Blackforest Supply sources raised access flooring, hot and cold aisle containment and modular interior systems for new data halls and Day 2 upgrades."
+        },
+        {
+          "q": "Can you deliver to an operating data center?",
+          "a": "Yes. We plan deliveries around the access windows, security requirements and staging limits of live facilities."
+        }
       ]
     }
   ],
@@ -141,22 +298,57 @@
       "seo_title": "Data Center Retrofit and Expansion Materials Supplier | Day 2 Infrastructure | Blackforest Supply",
       "seo_desc": "Rapid-response materials partner for data center retrofits, expansions and Day 2 infrastructure upgrades. Critical stock on hand, deliveries planned around live facilities.",
       "systems": [
-        {"name": "Expansion projects", "text": "Envelope, interior and technology systems for new halls and phased expansions."},
-        {"name": "Day 2 retrofits", "text": "Containment, flooring and interior upgrades inside operating facilities."},
-        {"name": "Critical stock programs", "text": "Agreed materials held ready for repeat work and urgent changes."},
-        {"name": "Envelope repairs and upgrades", "text": "Panel, roof and barrier work that protects uptime."}
+        {
+          "name": "Expansion projects",
+          "text": "Envelope, interior and technology systems for new halls and phased expansions."
+        },
+        {
+          "name": "Day 2 retrofits",
+          "text": "Containment, flooring and interior upgrades inside operating facilities."
+        },
+        {
+          "name": "Critical stock programs",
+          "text": "Agreed materials held ready for repeat work and urgent changes."
+        },
+        {
+          "name": "Envelope repairs and upgrades",
+          "text": "Panel, roof and barrier work that protects uptime."
+        }
       ],
-      "uses": ["Hyperscale and colocation", "Enterprise data centers", "Edge facilities", "Phased campuses", "Live-site upgrades"],
+      "uses": [
+        "Hyperscale and colocation",
+        "Enterprise data centers",
+        "Edge facilities",
+        "Phased campuses",
+        "Live-site upgrades"
+      ],
       "brands": [],
       "proof": [
-        {"t": "Stock on hand", "d": "Critical items held ahead of need, so an urgent change is not waiting on a factory."},
-        {"t": "Fast response", "d": "A named contact who knows your facility, your standards and your access rules."},
-        {"t": "Repeatable", "d": "Standards captured once and reused across phases, sites and campuses."}
+        {
+          "t": "Stock on hand",
+          "d": "Critical items held ahead of need, so an urgent change is not waiting on a factory."
+        },
+        {
+          "t": "Fast response",
+          "d": "A named contact who knows your facility, your standards and your access rules."
+        },
+        {
+          "t": "Repeatable",
+          "d": "Standards captured once and reused across phases, sites and campuses."
+        }
       ],
       "faq": [
-        {"q": "What is Day 2 infrastructure work in a data center?", "a": "Day 2 work is everything that happens after a facility opens: expansions, density and cooling upgrades, retrofits and repairs, usually carried out around live operations."},
-        {"q": "How does Blackforest Supply support data center expansions?", "a": "We keep critical materials ready, plan deliveries around live-site access and stay involved from planning through closeout, so each phase is not waiting on material."}
-      ]
+        {
+          "q": "What is Day 2 infrastructure work in a data center?",
+          "a": "Day 2 work is everything that happens after a facility opens: expansions, density and cooling upgrades, retrofits and repairs, usually carried out around live operations."
+        },
+        {
+          "q": "How does Blackforest Supply support data center expansions?",
+          "a": "We keep critical materials ready, plan deliveries around live-site access and stay involved from planning through closeout, so each phase is not waiting on material."
+        }
+      ],
+      "plain": "Fast data center retrofit and expansion",
+      "pitch": "Rapid-response sourcing for Day 2 upgrades and phased expansions, planned around live-facility access."
     },
     {
       "slug": "operational-construction-support",
@@ -171,21 +363,53 @@
       "seo_title": "Managed Jobsite Equipment and Construction Support | Blackforest Supply",
       "seo_desc": "Managed jobsite equipment and site facilities aligned with construction management, for commercial and mission-critical projects in Ohio and beyond.",
       "systems": [
-        {"name": "Lifts and material handling", "text": "Aerial lifts, telehandlers and handling equipment scheduled to the work."},
-        {"name": "Site facilities", "text": "Temporary facilities planned with the site logistics plan."},
-        {"name": "Equipment coordination", "text": "One point of contact for deliveries, swaps, service and off-rent."},
-        {"name": "Utilization reporting", "text": "Clear view of what is on site, what it costs and when it goes."}
+        {
+          "name": "Lifts and material handling",
+          "text": "Aerial lifts, telehandlers and handling equipment scheduled to the work."
+        },
+        {
+          "name": "Site facilities",
+          "text": "Temporary facilities planned with the site logistics plan."
+        },
+        {
+          "name": "Equipment coordination",
+          "text": "One point of contact for deliveries, swaps, service and off-rent."
+        },
+        {
+          "name": "Utilization reporting",
+          "text": "Clear view of what is on site, what it costs and when it goes."
+        }
       ],
-      "uses": ["Data center builds", "Commercial construction", "Industrial projects", "Phased campuses", "Fast-track schedules"],
+      "uses": [
+        "Data center builds",
+        "Commercial construction",
+        "Industrial projects",
+        "Phased campuses",
+        "Fast-track schedules"
+      ],
       "brands": [],
       "proof": [
-        {"t": "Schedule-led", "d": "Equipment arrives for the activity it supports and leaves when it is done."},
-        {"t": "One contact", "d": "Deliveries, swaps and service handled through one coordinator."},
-        {"t": "Less idle time", "d": "Fewer idle machines on site and fewer surprises on the invoice."}
+        {
+          "t": "Schedule-led",
+          "d": "Equipment arrives for the activity it supports and leaves when it is done."
+        },
+        {
+          "t": "One contact",
+          "d": "Deliveries, swaps and service handled through one coordinator."
+        },
+        {
+          "t": "Less idle time",
+          "d": "Fewer idle machines on site and fewer surprises on the invoice."
+        }
       ],
       "faq": [
-        {"q": "What does managed jobsite equipment mean?", "a": "Instead of ordering equipment piece by piece, one partner plans, delivers, services and removes it against the construction schedule."}
-      ]
+        {
+          "q": "What does managed jobsite equipment mean?",
+          "a": "Instead of ordering equipment piece by piece, one partner plans, delivers, services and removes it against the construction schedule."
+        }
+      ],
+      "plain": "Managed jobsite equipment",
+      "pitch": "Lifts, handling equipment and site facilities scheduled to the work, with one contact from delivery to off-rent."
     },
     {
       "slug": "prefabricated-modular-solutions",
@@ -200,21 +424,53 @@
       "seo_title": "Prefabricated and Modular Construction Systems Supplier | Blackforest Supply",
       "seo_desc": "Specialty building systems integration for prefabricated and modular construction: repeatable kits, schedule certainty, reduced field labor and offsite QA/QC.",
       "systems": [
-        {"name": "Kitted systems", "text": "Materials packaged per module or assembly to match the production line."},
-        {"name": "Panelized envelope", "text": "Envelope components prepared for offsite panel assembly."},
-        {"name": "Interior packages", "text": "Finish and technology systems integrated before modules ship."},
-        {"name": "Offsite QA/QC", "text": "Checks completed in the factory, not discovered in the field."}
+        {
+          "name": "Kitted systems",
+          "text": "Materials packaged per module or assembly to match the production line."
+        },
+        {
+          "name": "Panelized envelope",
+          "text": "Envelope components prepared for offsite panel assembly."
+        },
+        {
+          "name": "Interior packages",
+          "text": "Finish and technology systems integrated before modules ship."
+        },
+        {
+          "name": "Offsite QA/QC",
+          "text": "Checks completed in the factory, not discovered in the field."
+        }
       ],
-      "uses": ["Modular data centers", "Healthcare modules", "Multifamily and hospitality", "Education", "Repeat-build programs"],
+      "uses": [
+        "Modular data centers",
+        "Healthcare modules",
+        "Multifamily and hospitality",
+        "Education",
+        "Repeat-build programs"
+      ],
       "brands": [],
       "proof": [
-        {"t": "Repeatable", "d": "Kits defined once and supplied the same way for every module."},
-        {"t": "Line-ready", "d": "Deliveries timed to the production schedule, not dumped on the factory floor."},
-        {"t": "Fewer field fixes", "d": "Quality checked offsite, so less labor and rework on site."}
+        {
+          "t": "Repeatable",
+          "d": "Kits defined once and supplied the same way for every module."
+        },
+        {
+          "t": "Line-ready",
+          "d": "Deliveries timed to the production schedule, not dumped on the factory floor."
+        },
+        {
+          "t": "Fewer field fixes",
+          "d": "Quality checked offsite, so less labor and rework on site."
+        }
       ],
       "faq": [
-        {"q": "How does Blackforest Supply support modular construction?", "a": "We integrate specialty systems into offsite builds with kitted materials, production-timed deliveries and quality checks before modules ship."}
-      ]
+        {
+          "q": "How does Blackforest Supply support modular construction?",
+          "a": "We integrate specialty systems into offsite builds with kitted materials, production-timed deliveries and quality checks before modules ship."
+        }
+      ],
+      "plain": "Prefab and modular systems built offsite",
+      "pitch": "Building systems kitted and integrated for offsite assembly, with repeatable QA/QC on every module."
     }
   ]
 }

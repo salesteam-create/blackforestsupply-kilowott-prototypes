@@ -23,7 +23,7 @@
     <div class="hero__copy">
       <p class="eyebrow"><span class="dot"></span>Specialty supply for data centers and mission-critical builds</p>
       <h1 class="h1" data-split>Critical materials.<br>On site, on schedule.</h1>
-      <p class="lede lede--lg">Blackforest Supply plans, sources and delivers specialized building systems for contractors and owners who cannot afford a late package. One partner from pre-construction to closeout.</p>
+      <p class="lede lede--lg">Blackforest Supply plans, sources and delivers specialized building systems, plus managed jobsite equipment, data center retrofits and prefab assemblies, for contractors and owners who cannot afford a late package.</p>
       <div class="hero__act">
         {{ btn('Request a quote', 'contact.html', 'primary', 'hero_quote') }}
         <a class="btn btn--line btn--glass" href="#lead-time-check" data-track="hero_leadcheck"><span>Get a free lead-time check</span></a>
@@ -34,7 +34,7 @@
 </section>
 
 
-{# 2. SOLUTIONS: dark carousel, 4 groups + 3 services #}
+{# 2. SOLUTIONS: dark carousel, 4 building system groups #}
 {% set icons = {
   "exterior-architectural-systems": '<path d="M4 28V8l12-4 12 4v20"/><path d="M4 28h24M10 12v12M16 10v14M22 12v12"/>',
   "envelope-performance-components": '<path d="M16 4l11 5v7c0 6.5-4.7 10.8-11 12-6.3-1.2-11-5.5-11-12V9z"/><path d="M11 16l4 4 7-8"/>',
@@ -49,7 +49,7 @@
     <div class="cx__head">
       <div>
         <p class="cx__eb"><i></i>What we supply</p>
-        <h2 class="h2" data-reveal>Four building system groups.<br><span>Three services around them.</span></h2>
+        <h2 class="h2" data-reveal>Four building system groups.<br><span>Specified, sourced and delivered.</span></h2>
       </div>
       <div class="cx__nav">
         <button type="button" class="cx__btn" data-cx-prev aria-label="Previous"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 7H1M6 2L1 7l5 5"/></svg></button>
@@ -58,11 +58,11 @@
     </div>
     <div class="cx__view" data-cx>
       <ul class="cx__track" data-cx-track>
-        {% for it in items %}
+        {% for it in groups %}
         <li class="cx__item">
           <a class="cx__card" href="{{ it.slug }}.html" data-track="solution_{{ it.slug }}">
             <span class="cx__img"><img src="assets/img/{{ it.image }}" alt="{{ it.alt }}" loading="lazy" width="640" height="620" draggable="false"></span>
-            <span class="cx__kind">{{ it.num }} &middot; {{ 'Building system' if it.kind == 'group' else 'Service' }}</span>
+            <span class="cx__kind">{{ it.num }} &middot; Building system</span>
             <span class="cx__body">
               <b class="cx__t">{{ it.name }}</b>
               <span class="cx__d">{{ it.short }}</span>
@@ -77,6 +77,34 @@
       <div class="cx__bar" aria-hidden="true"><i data-cx-bar></i></div>
       <p class="brands brands--dark"><span>Manufacturers we supply include</span><b>ATAS International</b><b>Central States</b><b>CENTRIA</b><b>S-5!</b></p>
     </div>
+  </div>
+</section>
+
+{# 2b. SERVICES: expanding panels #}
+<section class="sec svx" id="services">
+  <div class="wrap">
+    <div class="split-head">
+      <div class="shead"><p class="cx__eb cx__eb--dark"><i></i>Services beyond supply</p><h2 class="h2" data-reveal>Three services that keep<br>the job moving.</h2></div>
+      <p class="lede" data-reveal>Materials are only half the schedule. We also run the equipment on site, turn data center upgrades around fast and prepare systems for offsite builds.</p>
+    </div>
+    <ul class="svx__list" data-svx>
+      {% for it in services %}
+      <li class="svx__p{% if loop.first %} is-on{% endif %}" data-svx-p>
+        <a class="svx__a" href="{{ it.slug }}.html" data-track="service_{{ it.slug }}">
+          <img class="svx__img" src="assets/img/{{ it.image }}" alt="{{ it.alt }}" loading="lazy" width="1200" height="900">
+          <span class="svx__top"><span class="svx__n">{{ it.num }}</span><span class="svx__k">{{ it.name }}</span></span>
+          <span class="svx__body">
+            <b class="svx__t">{{ it.plain }}</b>
+            <span class="svx__more">
+              <span class="svx__d">{{ it.pitch }}</span>
+              <span class="svx__ul">{% for s in it.systems[:3] %}<span>{{ check() }}{{ s.name }}</span>{% endfor %}</span>
+              <span class="svx__go">Explore service {{ arrow() }}</span>
+            </span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 

@@ -415,4 +415,10 @@
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { Array.prototype.forEach.call(sels, fit); });
     w.addEventListener('resize', function () { Array.prototype.forEach.call(sels, fit); });
   })();
+  // Services panels: expand the hovered or focused panel
+  (function () {
+    var ps = d.querySelectorAll('[data-svx-p]'); if (!ps.length) return;
+    function on(p) { Array.prototype.forEach.call(ps, function (x) { x.classList.toggle('is-on', x === p); }); }
+    Array.prototype.forEach.call(ps, function (p) { p.addEventListener('mouseenter', function () { on(p); }); p.addEventListener('focusin', function () { on(p); }); });
+  })();
 })();

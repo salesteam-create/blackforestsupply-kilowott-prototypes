@@ -399,4 +399,10 @@
 
     if (hasG) w.addEventListener('load', function () { ScrollTrigger.refresh(); });
   });
+  // Closing CTA video: play only while visible, never with reduced motion
+  (function () {
+    var v = d.querySelector('[data-fcta-vid]'); if (!v) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { rootMargin: '200px 0px' }).observe(v);
+  })();
 })();

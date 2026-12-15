@@ -103,7 +103,6 @@
 {%- macro lead_check() -%}
 <section class="lcheck" id="lead-time-check">
   <div class="lcheck__panel">
-    <div class="lcheck__glow" aria-hidden="true"></div>
     <div class="lcheck__top">
       <div>
         <p class="lcheck__pill"><i></i>Free lead-time check</p>
@@ -153,7 +152,7 @@
 
 {%- macro final_cta(title='Have a project with<br>no room for delay?', lede='Tell us what you are building and when it has to be on site. A specialist replies within one business day.') -%}
 <section class="fcta" data-fcta>
-  <div class="fcta__bg" aria-hidden="true"><img src="assets/img/cta-cranes.webp" alt="" loading="lazy" width="2400" height="1655" data-fcta-img></div>
+  <div class="fcta__bg" aria-hidden="true"><video muted loop playsinline preload="metadata" poster="assets/img/cta-building-poster.webp" data-fcta-img data-fcta-vid><source src="assets/video/cta-building.mp4" type="video/mp4"></video></div>
   <div class="wrap fcta__in">
     <h2 class="h2" data-reveal>{{ title | safe }}</h2>
     <p class="lede" data-reveal>{{ lede }}</p>
